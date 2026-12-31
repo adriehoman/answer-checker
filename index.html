@@ -1,0 +1,1139 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://answer-checker-api.netlify.app; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Individual Support Learning Assistant</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#17323a;background:#eef6f7;font-size:18px}
+*{box-sizing:border-box}body{margin:0;padding:18px}.card{max-width:1240px;margin:auto;background:white;border-radius:18px;padding:22px 28px;box-shadow:0 10px 30px rgba(30,70,85,.12)}
+h1{margin:0;font-size:32px;line-height:1.15}.subtitle{color:#546e7a;margin-top:4px}.version{text-align:center;font-size:14px;color:#78909c;margin:6px 0 10px}
+.header{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}.header-text{flex:1 1 420px;max-width:760px}
+.header .bode-bubble{margin:10px 0 0;text-align:left;position:relative}
+.header .bode-bubble::before{content:"";position:absolute;left:-11px;top:18px;border:10px solid transparent;border-right-color:#b7dbe2;border-left:0}
+.header .bode-bubble::after{content:"";position:absolute;left:-9px;top:19px;border:9px solid transparent;border-right-color:#e3f2f5;border-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start;margin:10px 0 0}.tools>details{flex:1 1 360px;max-width:600px;margin:0}
+.selectors{display:grid;grid-template-columns:1fr;gap:0 22px}
+.work{display:grid;grid-template-columns:1fr;gap:0 24px;align-items:start}
+@media(min-width:820px){.selectors{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.work>.work-left{position:sticky;top:10px}}
+.bode-says{display:flex;gap:12px;align-items:flex-start}.bode-says>.feedback{flex:1;margin-top:16px}
+.bode-avatar{flex:0 0 auto;margin-top:12px}.bode-avatar img{width:70px;height:70px;object-fit:contain;display:block}
+.bode-says:has(#feedback.hidden) .bode-avatar{display:none}
+.help-topic{border-top:1px solid #d7e8ec;padding:6px 0}.help-topic>summary{font-weight:700;color:#17323a;text-align:left}
+.help-topic ul,.help-topic ol{margin:6px 0 6px 22px;padding:0}.help-topic li{margin:3px 0}.help-topic p{margin:6px 0}
+label{display:block;font-weight:700;margin:12px 0 6px}select,textarea{width:100%;font:inherit;border:1px solid #b0bec5;border-radius:10px;padding:11px;background:#fff}textarea{min-height:170px;resize:vertical}
+.hidden{display:none!important}.recognise{margin-top:18px;padding:16px;border-radius:12px;background:#f6fbfc;border:1px solid #c7dfe3}
+.questionText{margin:10px 0;padding:12px;background:#fff;border-left:4px solid #607d8b;border-radius:6px;line-height:1.45}
+.helper{font-size:15px;color:#607d8b;margin-top:5px}.row,.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}.primary{background:#0b7285;color:white}.secondary{background:#e5eef0;color:#17323a}
+.feedback{margin-top:16px;padding:15px;border-radius:12px;line-height:1.45}.green{background:#e8f5e9;border:1px solid #81c784}.orange{background:#fff3e0;border:1px solid #ffb74d}.red{background:#ffebee;border:1px solid #ef9a9a}.neutral{background:#eceff1;border:1px solid #b0bec5}
+.notice{margin-top:20px;font-size:15px;color:#546e7a}.footer{text-align:center;margin-top:16px;font-size:13px;color:#90a4ae}
+.progress-box{margin-top:16px;padding:12px 14px;border:1px solid #c7dfe3;border-radius:12px;background:#f6fbfc}.progress-line{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.progress-line .row{margin-top:0}.progress-track{height:10px;border-radius:6px;background:#d7e8ec;margin-top:10px;overflow:hidden}#progressFill{height:100%;width:0;background:#2e7d32;transition:width .3s}
+.starters{margin:8px 0}.starters-title{font-size:15px;font-weight:700;color:#37474f}.starters .row{margin-top:6px;gap:6px}.starter{background:#fff;color:#14213d;border:2px dashed #3949ab;border-radius:10px;padding:7px 11px;font-size:16px;text-align:left}.starter:hover{background:#e8eaf6}.name-note{margin:8px 0;padding:8px 12px;border-radius:10px;background:#fff8e1;border:1px solid #ffb300;font-size:16px}.work.act-wide .starters,.work.act-wide .name-note{display:none!important}
+.diag{margin-top:12px;padding:10px;border:1px dashed #90a4ae;border-radius:8px;background:#fafafa;font-size:14px;color:#455a64}
+.bode-bubble{max-width:600px;margin:8px auto 4px;padding:12px 16px;background:#e3f2f5;border:1px solid #b7dbe2;border-radius:16px;line-height:1.5;text-align:center}
+.voice-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px}
+.voice-toggle[aria-pressed="true"]{background:#0b7285;color:#fff}.voice-note{font-size:15px;color:#546e7a;margin-top:6px;line-height:1.4}
+.mic-listening{background:#b71c1c!important;color:#fff!important}.nudge{background:#f3e5f5;border:1px solid #ce93d8}
+button:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.voice-guide{max-width:600px;margin:6px auto 2px;background:#f7fbfc;border:1px solid #c7dfe3;border-radius:12px;padding:8px 14px;line-height:1.5}
+.voice-guide summary{cursor:pointer;font-weight:700;text-align:center;color:#0b7285}
+.voice-guide label{margin:10px 0 4px}.voice-guide ul{margin:8px 0;padding-left:20px}
+.mascot-wrap{position:relative;display:inline-block}
+.talking img{animation:bode-bob .45s ease-in-out infinite alternate}
+@keyframes bode-bob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-7px) rotate(1.5deg)}}
+.waves{position:absolute;right:2%;top:28%;width:22%;aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .2s}
+.talking .waves{opacity:1}
+.waves span{position:absolute;inset:0;border:3px solid #0b7285;border-radius:50%;opacity:0;animation:bode-wave 1.2s ease-out infinite}
+.waves span:nth-child(2){animation-delay:.4s}.waves span:nth-child(3){animation-delay:.8s}
+@keyframes bode-wave{from{transform:scale(.3);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.mini-bode{position:fixed;right:14px;bottom:14px;z-index:8000;width:88px;height:88px;border-radius:50%;background:#fff;border:2px solid #b7dbe2;box-shadow:0 6px 18px rgba(30,70,85,.25);padding:4px;display:flex;align-items:center;justify-content:center}
+.mini-bode[hidden]{display:none}.mini-bode img{width:76px;height:76px;object-fit:contain}
+body{padding-bottom:110px}
+@media(max-width:600px){.mini-bode{width:60px;height:60px;right:8px;bottom:8px}.mini-bode img{width:52px;height:52px}body{padding-bottom:80px}}
+@media (prefers-reduced-motion: reduce){.talking img,.waves span{animation:none}}
+.term{font:inherit;background:none;border:0;padding:0;color:inherit;border-bottom:3px dotted #c62828;cursor:help;border-radius:0}
+.word-box{margin:8px 0;padding:10px 12px;background:#fffde7;border:1px solid #ffe082;border-radius:8px}
+.word-list dt{font-weight:700;margin-top:6px}.word-list dd{margin:0 0 4px 0}.word-list details{margin:4px 0}.word-list summary{cursor:pointer;font-weight:700;color:#0b7285}.word-type{font-weight:400;color:#607d8b;font-size:14px}
+body.text-large .card{zoom:1.15}body.text-xl .card{zoom:1.3}
+body.high-contrast{background:#fff}body.high-contrast .card{color:#000;box-shadow:none;border:2px solid #000}
+body.high-contrast .helper,body.high-contrast .voice-note,body.high-contrast .subtitle,body.high-contrast .version,body.high-contrast .notice,body.high-contrast .footer{color:#111}
+body.high-contrast .primary{background:#00303a}body.high-contrast .secondary{background:#dfe7ea;color:#000;border:1px solid #000}.voice-guide ol{margin:8px 0 8px 20px;padding:0}.voice-guide li{margin:4px 0}button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){:root{font-size:17px}body{padding:10px}.card{padding:16px}h1{font-size:24px}.header{gap:8px}.header .bode-bubble::before,.header .bode-bubble::after{display:none}.bode-avatar img{width:48px;height:48px}}
+.subtitle{font-size:1.2rem;font-weight:800;letter-spacing:.02em;color:#0b7285}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.subtitle{background:linear-gradient(90deg,#0b7285,#2337d6,#c2188f,#0b7285);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:holo-shift 9s linear infinite}}
+.subtitle::after{content:"";display:block;height:4px;border-radius:2px;margin:8px 0 0;width:min(340px,70%);background:linear-gradient(90deg,#0b7285,#2337d6,#c2188f,#0b7285);background-size:300% 100%;animation:holo-shift 9s linear infinite}
+.primary,.secondary{position:relative;overflow:hidden;font-weight:700;border:2px solid #1a2fc4;box-shadow:0 0 0 1px rgba(26,47,196,.25),0 0 9px rgba(26,47,196,.6);transition:box-shadow .2s,transform .12s,background-position .4s}
+.primary{color:#fff;background:linear-gradient(120deg,#0b7285,#2337d6 55%,#8e24aa);background-size:200% 100%}
+.secondary{background:#f4f6ff;color:#14213d}
+.primary:hover,.secondary:hover{box-shadow:0 0 0 1px rgba(26,47,196,.4),0 0 16px rgba(26,47,196,.85)}
+.primary:hover{background-position:100% 0}
+.primary::after,.secondary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;transform:skewX(-20deg);opacity:0;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent)}
+.secondary::after{background:linear-gradient(100deg,transparent,rgba(35,55,214,.3),transparent)}
+.holo-go{transform:scale(.96)}
+.holo-go::after{opacity:1;animation:holo-sheen .55s ease-out}
+@keyframes holo-shift{to{background-position:300% 0}}
+@keyframes holo-sheen{from{left:-60%}to{left:120%}}
+@media (prefers-reduced-motion: reduce){.subtitle,.subtitle::after,.holo-go::after{animation:none}.holo-go{transform:none}}
+body.high-contrast .subtitle{background:none;-webkit-text-fill-color:currentColor;animation:none}
+body.high-contrast .subtitle::after{display:none}
+body.high-contrast .primary,body.high-contrast .secondary{box-shadow:none;border:2px solid #000}
+body.high-contrast .primary{background:#00303a}
+
+.act{margin-top:6px}.act-prompt{font-weight:700;margin:0 0 10px;line-height:1.4}
+.act-help{font-size:15px;color:#455a64;margin:8px 0 0}
+.act-bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed #90a4ae;border-radius:12px;background:#f7fafc;margin:8px 0 12px;min-height:54px}
+.act-bank-label{width:100%;font-weight:700;font-size:15px;color:#37474f}
+.act .tile{background:#fff;color:#14213d;border:2px solid #3949ab;border-radius:10px;padding:8px 12px;font-weight:700;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.15);text-align:left;line-height:1.25}
+.act .tile[aria-pressed="true"]{background:#fff59d;border-color:#f57f17;outline:3px solid #f9a825}
+.act-table{width:100%;border-collapse:collapse;margin-top:4px}
+.act-table th,.act-table td{border:1px solid #b0bec5;padding:8px;vertical-align:middle;text-align:left}
+.act-table th{background:#e3f2f5;font-size:15px}
+.act-slot{min-height:46px;min-width:150px;border:2px dashed #78909c;border-radius:10px;padding:4px;display:flex;align-items:center;cursor:pointer;background:#fff}
+.act-slot:empty::before{content:"Drop here";color:#90a4ae;font-size:14px;padding-left:6px}
+.act-slot.over{background:#e8eaf6;border-color:#3949ab}
+.act-slot .tile{width:100%}
+.act-slot.example{border-style:solid;background:#eceff1;cursor:default;font-style:italic;padding:8px}
+.act-num{width:4.2em;font:inherit;font-weight:700;text-align:center;padding:8px;border:2px solid #78909c;border-radius:9px}
+.act-legend{margin:0 0 10px;padding:10px 14px;background:#f7fafc;border:1px solid #cfd8dc;border-radius:10px}
+.act-legend ol{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:24px}.act-legend li{margin:3px 0;font-weight:700}
+.act-signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.act-sign{border:1px solid #b0bec5;border-radius:12px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.act-sign .pics{display:flex;gap:6px;justify-content:center;align-items:center;min-height:150px}
+.act-sign img{max-width:150px;max-height:150px;width:auto;height:auto}
+.act-sign img.small{width:150px;max-width:46%}
+.act-sign input{font:inherit;padding:8px;border:2px solid #78909c;border-radius:9px;width:100%}
+.act .ok{border-color:#2e7d32!important;background:#e8f5e9!important;box-shadow:0 0 0 2px #66bb6a}
+.act .no{border-color:#c62828!important;box-shadow:0 0 0 2px #ef9a9a}
+.act-sign.ok,.act-sign.no{border-width:2px}
+.act .mark{display:block;font-weight:700;font-size:15px;margin-top:4px}.act .mark-ok{color:#2e7d32}.act .mark-no{color:#c62828}
+.act .ok .tile{background:#c8e6c9;border-color:#2e7d32}.act .no .tile{background:#ffebee;border-color:#c62828}
+.act-table td>.mark{display:inline-block;margin:4px 0 0 6px}
+.work.act-wide #answerWrap>.helper,.work.act-wide #answer,.work.act-wide #micBtn,.work.act-wide #micPrivacy,.work.act-wide #micStatus{display:none!important}
+.work:not(.act-wide) #activityHost{display:none}
+.work.act-wide{grid-template-columns:1fr!important}.work.act-wide>.work-left{position:static!important}
+.ref-copy{display:inline-block;font-weight:700;font-size:1.05em}
+body.high-contrast .act .tile{border-color:#000;color:#000}body.high-contrast .act-slot{border-color:#000}
+@media(max-width:600px){.act-legend ol{columns:1}.act-table th,.act-table td{padding:6px}.act-slot{min-width:110px}}
+</style><style>
+.access-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:rgba(9,27,45,.94)}
+.access-gate[hidden]{display:none}.access-card{width:min(460px,100%);background:#fff;color:#17324d;border-radius:18px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.access-card h2{margin:0 0 10px}.access-card p{line-height:1.5}.access-card label{display:block;font-weight:700;margin:18px 0 7px}.access-card input[type="password"],.access-card input[type="text"]{box-sizing:border-box;width:100%;padding:12px;border:2px solid #6b7f91;border-radius:9px;font-size:1rem}
+.access-card .access-code-toggle{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:600}.access-card .access-code-toggle input{width:auto;margin:0}.access-code-note{margin:6px 0 0;font-size:.9rem;color:#4b6073}
+.access-card button,.student-logout{cursor:pointer;border:0;border-radius:9px;background:#075985;color:#fff;font-weight:700;padding:11px 18px}.access-card button{width:100%;margin-top:14px}.access-error{min-height:1.4em;color:#a31d1d;font-weight:700}
+.student-logout{position:fixed;z-index:9000;top:14px;right:14px;padding:8px 12px}.student-logout[hidden]{display:none}
+</style><script>
+window.answerChecker=(()=>{
+  const api="https://answer-checker-api.netlify.app",key='answer-checker-session';
+  const read=()=>{try{const s=JSON.parse(sessionStorage.getItem(key)||'null');if(s&&s.token&&s.expiresAt>Date.now())return s;sessionStorage.removeItem(key)}catch{}return null};
+  return{
+    url:path=>api+path,
+    token:()=>read()?.token||'',
+    save:(token,expiresAt)=>{try{sessionStorage.setItem(key,JSON.stringify({token,expiresAt}))}catch{}},
+    clear:()=>{try{sessionStorage.removeItem(key)}catch{}},
+    headers:()=>{const h={'content-type':'application/json'},t=read()?.token;if(t)h.authorization='Bearer '+t;return h}
+  };
+})();
+</script></head><body><div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="access-card">
+    <h2 id="accessTitle">Student access</h2>
+    <p>Type the access code from your teacher.</p>
+    <p><strong>Privacy:</strong> Do not type your name, student number, email, or any personal or health information. To improve this tool, we keep your answer, the question, the result and the attempt number for up to 90 days.</p>
+    <form id="accessForm">
+      <label for="accessCode">Access code</label>
+      <input id="accessCode" name="accessCode" type="password" maxlength="80" autocomplete="off" required>
+      <label class="access-code-toggle" for="showAccessCode"><input id="showAccessCode" type="checkbox"> Show entered code</label>
+      <p class="access-code-note">This shows what you typed. Check the spaces and capital letters.</p>
+      <button type="submit">Start</button>
+      <p id="accessError" class="access-error" role="alert"></p>
+    </form>
+  </div>
+</div><button id="studentLogout" class="student-logout" type="button" hidden>Log out</button><div class="card">
+<div class="header"><span class="mascot-wrap" id="mascotWrap"><img id="mascotImg" src="data:image/webp;base64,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" alt="BodE, the Individual Support Learning Assistant mascot" style="display:block;width:min(170px,34vw);height:auto;margin:0 auto;filter:drop-shadow(0 8px 12px rgba(30,70,85,.16))"><span class="waves" aria-hidden="true"><span></span><span></span><span></span></span></span>
+<div class="header-text"><h1>Individual Support Learning Assistant</h1>
+<div class="subtitle">Study and assessment-support assistant</div>
+<div id="bodeGreeting" class="bode-bubble hidden" role="status" aria-live="polite"></div></div></div>
+<div class="voice-bar"><button class="secondary voice-toggle" id="voiceBtn" type="button" aria-pressed="false">🔈 Voice mode: Off</button><button class="secondary hidden" id="speakAgainBtn" type="button">🔊 Read again</button></div>
+<div id="voiceHelp" class="voice-note hidden" style="text-align:center"></div>
+<div class="tools"><details id="helpGuide" class="voice-guide"><summary>❓ How to use your assistant</summary>
+<div id="helpGuideText">
+<p>Open a topic to read it. Press <strong>Read this to me</strong> to hear it.</p>
+<details class="help-topic" id="help-start"><summary>👋 Getting started</summary><div class="topic-body"><ol><li>Type the access code from your teacher and press <strong>Start</strong>.</li><li>Choose your <strong>Unit</strong>, then your <strong>Assessment</strong>.</li><li>Choose the <strong>Question</strong>. If the question has parts, choose the <strong>Question part</strong>.</li><li>Look at the question in the box. Is it the same as your assessment? Press <strong>Yes – this is my question</strong>. If it looks different, press <strong>My question looks different</strong> and paste your question.</li></ol></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-check"><summary>✍️ Checking your answer</summary><div class="topic-body"><ol><li>Write your answer in the answer box. Not sure how to start? Press a <strong>sentence starter</strong>, then finish it in your own words.</li><li>Press <strong>Check my answer</strong>.</li><li>BodE checks the meaning of your answer, not only the words. You can change your answer and check again.</li></ol><p>BodE does not give you the answer. Your teacher still marks your assessment.</p></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-colours"><summary>🎨 What the colours mean</summary><div class="topic-body"><ul><li>🟢 <strong>Green</strong>: your answer seems to cover what the question asks.</li><li>🟠 <strong>Orange</strong>: a good start. Part of the answer is still missing. Read the tips, then add more.</li><li>🔴 <strong>Red</strong>: your answer does not answer the question yet. Read the question again, or ask for a hint.</li><li>🙂 <strong>BodE says</strong>: that was not a real answer yet. Try writing your own ideas.</li></ul></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-hints"><summary>💡 Hints and references</summary><div class="topic-body"><ul><li>Orange or red? Press <strong>Give me a hint</strong>. Press it again for a second hint.</li><li>The <strong>Show the reference</strong> button appears when your answer is green, or after your second try. It shows where to find the information on the lesson page or in the Learner Guide.</li><li>Answers you learned from the lesson pages are accepted. Write them in your own words.</li><li>After three tries, go back through the learning material for that question. Then try again.</li></ul></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-progress"><summary>📈 Your progress</summary><div class="topic-body"><ul><li>BodE keeps your answers and colours while this page is open, even if the page reloads.</li><li>Press <strong>Next question</strong> to go to the next part that is not green yet.</li><li>Press <strong>Practise again</strong> to go back to the orange and red ones.</li><li>Your work is gone when you log out. Copy your answers into your assessment first.</li></ul></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-words"><summary>📖 Help with words and questions</summary><div class="topic-body"><ul><li><strong>Explain this question more simply</strong>: BodE tells you what the question is asking, in easy English.</li><li>Words with a <strong>dotted line</strong> in the question: click the word to see what it means.</li><li><strong>Word help for this unit</strong>: a list of the important words for the unit.</li><li><strong>Pick a question for me</strong>: BodE chooses a question for you to practise.</li></ul></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-voice"><summary>🔊 Voice mode (BodE reads to you)</summary><div class="topic-body"><ol><li>Press <strong>Voice mode: Off</strong> to turn it on. BodE will talk to you.</li><li>BodE reads your feedback, hints and references out loud. Press <strong>Read again</strong> to hear it again.</li><li>Press <strong>Read the question to me</strong> to hear the question.</li><li>In class, please use headphones.</li><li>To turn it off, press <strong>Voice mode: On</strong>.</li></ol></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-mic"><summary>🎤 Talking instead of typing</summary><div class="topic-body"><ol><li>Turn on Voice mode. Then press <strong>Speak my answer</strong>. If the browser asks, press <strong>Allow</strong>.</li><li>Wait one second, then speak slowly and clearly. Press <strong>Stop speaking</strong> when you finish.</li><li>Read the words in the box. Fix any wrong words by typing. Then press <strong>Check my answer</strong>.</li></ol><p>No microphone button? On Windows, press the Windows key + H to talk in any box.</p><p><strong>Privacy:</strong> When you use the microphone, your voice goes to Google (Chrome) or Microsoft (Edge) to change it into words. Do not say names or personal details.</p></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-settings"><summary>⚙️ Settings</summary><div class="topic-body"><ul><li>Choose BodE's voice and reading speed.</li><li>Choose the English accent closest to yours. It helps the microphone understand you.</li><li>Make the text bigger, or turn on high contrast (darker text).</li><li>Your settings stay on this computer only. Press <strong>Reset settings</strong> to go back to normal.</li></ul></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-bode"><summary>🙂 When BodE gives a friendly reply</summary><div class="topic-body"><p>If you type "I don't know", random letters, or ask for the answer, BodE gives you a friendly tip instead of checking. Nothing is checked. Try writing what you already know, even one idea.</p><p>If you paste the answer to a different question, BodE tells you and helps you go to the right question.</p></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-tell"><summary>💬 Telling your teacher about a problem</summary><div class="topic-body"><ol><li>Open <strong>Tell your teacher about a problem or an idea</strong> at the top of the page.</li><li>Choose if your message is about your question or about the whole program.</li><li>Choose what happened, write a short message, and press <strong>Send to my teacher</strong>.</li></ol><p>Use it when BodE's colour looks wrong, when something is confusing, or when something does not work. Your teacher reads the messages later. BodE does not answer them. If you need help now, ask your teacher in class.</p></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-privacy"><summary>🔒 Privacy</summary><div class="topic-body"><ul><li>Do not type your name, student number, email, or any personal or health information.</li><li>To improve this tool, your answer, the question, the result and the attempt number are kept for up to 90 days, without your name. Messages you send to your teacher are kept the same way.</li><li>This computer gets a random number, not your name. It only lets your teacher count how many computers use BodE.</li><li>Your typed answers and progress stay in this browser tab only, so you do not lose them. <strong>Log out</strong> or <strong>Delete my work</strong> removes them from this computer.</li><li>Your sign-in ends when you close the browser, or after 8 hours. Always press <strong>Log out</strong> when you finish on a shared computer.</li></ul></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+<details class="help-topic" id="help-stuck"><summary>🧑‍🏫 If something goes wrong</summary><div class="topic-body"><ul><li><strong>Question check needed</strong>: choose the right question, or paste your question wording.</li><li><strong>Cannot connect</strong>: check your internet and try again.</li><li><strong>Very busy today</strong>: try again later or tomorrow.</li><li>Still stuck? Ask your teacher.</li></ul></div><div class="row" style="margin-top:6px"><button class="secondary read-topic" type="button">🔊 Read this to me</button></div></details>
+</div>
+<div class="row" style="justify-content:center;margin-top:8px"><button class="secondary" id="readGuideBtn" type="button">🔊 Read the whole guide to me</button></div>
+</details>
+<details id="settingsPanel" class="voice-guide"><summary>⚙️ Settings</summary>
+<label for="setVoice">BodE's voice</label><select id="setVoice"><option value="">Automatic (Australian English)</option></select>
+<div class="row"><button class="secondary" id="testVoiceBtn" type="button">▶ Test this voice</button></div>
+<label for="setSpeed">Reading speed</label><select id="setSpeed"><option value="0.75">Slow</option><option value="0.92">Normal</option><option value="1.1">Fast</option></select>
+<label for="setAccent">My English accent (for the microphone)</label><select id="setAccent">
+<option value="en-AU">Australian English</option><option value="en-IN">Indian English</option><option value="en-PH">Filipino English</option><option value="en-PK">Pakistani English</option><option value="en-SG">Singapore English</option><option value="en-NG">Nigerian English</option><option value="en-KE">Kenyan English</option><option value="en-GH">Ghanaian English</option><option value="en-TZ">Tanzanian English</option><option value="en-ZA">South African English</option><option value="en-NZ">New Zealand English</option><option value="en-GB">British English</option><option value="en-IE">Irish English</option><option value="en-US">American English</option><option value="en-CA">Canadian English</option></select>
+<div class="voice-note">Choose the accent closest to yours. It helps the microphone understand you. If yours is not listed, try Indian English or Australian English.</div>
+<label for="setText">Text size</label><select id="setText"><option value="">Normal</option><option value="large">Large</option><option value="xl">Extra large</option></select>
+<label class="access-code-toggle" for="setContrast" style="font-weight:600"><input id="setContrast" type="checkbox"> High contrast (darker text)</label>
+<div class="row"><button class="secondary" id="resetSettingsBtn" type="button">↺ Reset settings</button></div>
+<p class="voice-note">Your settings are saved in this browser on this computer only. Nothing is sent to BodE's server.</p>
+</details>
+<details id="feedbackPanel" class="voice-guide"><summary>💬 Tell your teacher about a problem or an idea</summary>
+<p class="voice-note">Did BodE's colour look wrong? Was something confusing? Did something not work? Do you have an idea? Write it here. Your teacher reads the messages to make BodE better. BodE does not answer them.</p>
+<label for="fbScope">My message is about</label><select id="fbScope"><option value="question">The question I am working on</option><option value="program">The whole program (BodE)</option></select>
+<div id="fbQuestion" class="voice-note" role="status" aria-live="polite"></div>
+<label for="fbCategory">What happened?</label><select id="fbCategory"><option value="">-- Choose one --</option><option value="marking">BodE's colour looks wrong for my answer</option><option value="confusing">The question, the hint or the feedback is confusing</option><option value="broken">Something did not work (a button, the voice, the page)</option><option value="idea">I have an idea to make BodE better</option><option value="other">Something else</option></select>
+<label for="fbMessage">My message</label><textarea id="fbMessage" maxlength="600" style="min-height:110px"></textarea>
+<p class="voice-note">🔒 <strong>Privacy:</strong> Do not write your name or personal details. Your message is saved without your name for up to 90 days. If it is about a question, the answer in your answer box and BodE's colour are sent with it, so your teacher can see what happened.</p>
+<div class="row"><button class="primary" id="fbSendBtn" type="button">📨 Send to my teacher</button></div>
+<div id="fbStatus" class="helper" role="status" aria-live="polite"></div>
+</details></div>
+<div id="testBanner" class="notice hidden" style="text-align:center;font-weight:700">🧪 Test mode: checks and messages from this page are saved as tests, not as student answers.</div>
+<div class="version" id="version">Select a unit and assessment</div>
+<div class="selectors"><div><label for="unit">Unit</label><select id="unit"><option value="">-- Select a unit --</option></select></div>
+<div id="assessmentWrap" class="hidden"><label for="assessment">Assessment</label><select id="assessment"><option value="">-- Select assessment --</option></select></div>
+<div id="questionWrap" class="hidden"><label for="question">Question</label><select id="question"><option value="">-- Select question --</option></select><div class="row"><button class="secondary" id="practiceBtn" type="button">🎲 Pick a question for me</button><button class="secondary" id="wordListBtn" type="button">📖 Word help for this unit</button></div></div>
+<div id="partWrap" class="hidden"><label for="part">Question part</label><select id="part"><option value="">-- Select part --</option></select></div></div>
+<div id="progressBox" class="progress-box hidden"><div class="progress-line"><strong id="progressText"></strong><div class="row"><button class="secondary" id="againBtn" type="button">🔁 Practise again</button><button class="secondary" id="deleteWorkBtn" type="button">🗑 Delete my work</button></div></div><div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div></div>
+<div id="wordList" class="word-box word-list hidden"></div>
+<div class="work"><div class="work-left">
+<div id="recognise" class="recognise hidden"><strong id="recTitle"></strong><div id="questionText" class="questionText"></div><div id="recReq"></div><div class="helper" id="recQty"></div>
+<div id="wordBox" class="word-box hidden" role="status" aria-live="polite"></div>
+<div class="row hidden" id="explainRow"><button class="secondary" id="explainBtn" type="button">💡 Explain this question more simply</button></div>
+<div id="explainText" class="word-box hidden"></div>
+<div class="row hidden" id="readQRow"><button class="secondary" id="readQBtn" type="button">🔊 Read the question to me</button></div>
+<div class="row"><button class="primary" id="yesBtn">Yes – this is my question</button><button class="secondary" id="noBtn">My question looks different</button></div></div></div>
+<div class="work-right">
+<div id="wordingWrap" class="hidden"><label for="wording">Question wording or important details</label><div class="helper">Paste the wording if your assessment looks different. For tables or multiple-choice questions, include the important headings or options.</div><textarea id="wording"></textarea></div>
+<div id="answerWrap" class="hidden"><label for="answer">Your answer for <span id="answerFor">this question</span></label><div class="helper" id="answerHelp">Enter your own answer. The assistant checks whether the meaning and required content appear to be addressed.</div><div id="activityHost" class="act-host"></div><div id="startersBox" class="starters hidden"><div class="starters-title">✏️ Need help to start? Press one, then finish the sentence.</div><div id="starters" class="row"></div></div><div id="nameNote" class="name-note hidden">🔒 Do not type your real name here. Type <strong>My Name</strong>. Use your real name only in your assessment.</div><textarea id="answer" aria-describedby="answerHelp"></textarea><div id="savedNote" class="helper hidden"></div><div class="row"><button class="primary" id="checkBtn">Check my answer</button><button class="secondary hidden" id="micBtn" type="button" aria-pressed="false">🎤 Speak my answer</button></div>
+<div id="micStatus" class="helper hidden" role="status" aria-live="polite"></div>
+<div id="micPrivacy" class="voice-note hidden">🔒 <strong>Privacy:</strong> When you use the microphone, your browser sends your voice to Google (in Chrome) or Microsoft (in Edge) to change it into words. This website never gets or keeps your voice, only the words in the box. Do not say names or personal details.</div></div>
+<div class="bode-says"><span class="mascot-wrap bode-avatar" id="avatarWrap" aria-hidden="true"><img id="avatarImg" alt=""><span class="waves"><span></span><span></span><span></span></span></span><div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div></div>
+<div id="actions" class="actions hidden"><button class="secondary" id="hintBtn">Give me a hint</button><button class="secondary" id="refBtn">Show the reference</button><button class="primary" id="nextBtn" type="button">Next question ➜</button></div>
+<details id="colourHelp" class="voice-guide" style="margin-top:16px"><summary>❔ What do the colours mean?</summary><ul id="colourText">
+<li>🟢 <strong>Green</strong>: your answer seems to cover what the question asks. Your teacher still marks your assessment.</li>
+<li>🟠 <strong>Orange</strong>: a good start. Part of the answer is still missing. Read the tips, then add more.</li>
+<li>🔴 <strong>Red</strong>: your answer does not answer the question yet. Read the question again, or press Give me a hint.</li>
+<li>🙂 <strong>BodE says</strong>: that was not a real answer yet. Try writing your own ideas.</li>
+</ul><div class="row" style="justify-content:center"><button class="secondary" id="readColoursBtn" type="button">🔊 Read this to me</button></div></details></div></div>
+<button id="miniBode" class="mini-bode" type="button" hidden aria-label="Back to BodE at the top"><span class="mascot-wrap" id="miniWrap"><img id="miniImg" alt=""><span class="waves" aria-hidden="true"><span></span><span></span><span></span></span></span></button>
+<div class="notice">This assistant supports learning. It does not provide benchmark answers or submission-ready answers.</div>
+<div class="footer">BodE helps you to study. Your teacher marks your assessment.</div>
+</div>
+<script>
+const CONFIG={};
+const QTEXTS={};
+const $=id=>document.getElementById(id);
+// Shine on click for the main buttons (look only; it changes nothing the button does).
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button.primary,button.secondary');if(!b)return;b.classList.remove('holo-go');void b.offsetWidth;b.classList.add('holo-go');setTimeout(()=>b.classList.remove('holo-go'),600)});
+let currentKey=null,last=null,hintLevel=0,attempts={},answerOwnerKey=null,currentData=null,currentRecord=null;
+function checkForNudge(answer, context) {
+  const MESSAGES = {
+    mash: [
+      "Oops! Did your cat walk on the keyboard? 🐱 I can only check real words. Try writing one idea in your own words.",
+      "Hmm, even BodE can't read that one! 🤖 Type what you think the answer is. One short sentence is a great start."
+    ],
+    unsure: [
+      "That's OK, everyone gets stuck sometimes! 💪 Write one small thing you remember, and we will build from there. Tip: press 'Show the reference' to see where to look.",
+      "'I don't know' is where learning starts! 🌱 Read the question again slowly, then write one idea. A small answer is better than no answer."
+    ],
+    askAnswer: [
+      "Good question, but I can't give you the answer! 🙈 My job is to help YOU learn it. Try an answer, and I will give you tips to make it better."
+    ],
+    copy: [
+      "That looks like the question, not the answer! 📋 You are very good at copying, but I need your own ideas. Try to answer it in your own words."
+    ],
+    trick: [
+      "Nice try, secret agent! 🕵️ BodE can't be tricked into giving answers or a green light. Your real answer is the only way to green.",
+      "Ha ha, clever! 😄 But BodE only gives green for real answers. You are smart enough to do this. Show me what you know!"
+    ],
+    hello: [
+      "Hello to you too! 👋 I'm ready when you are. Now type your answer to the question."
+    ],
+    test: [
+      "Testing, testing, 1, 2, 3... 🎤 Yes, BodE is working! Now try a real answer to the question."
+    ]
+  };
+  const options = context || {};
+  const raw = String(answer || "");
+  if (!raw.trim()) return null;
+  const pick = type => {
+    const list = MESSAGES[type];
+    const random = typeof options.random === "number" ? options.random : Math.random();
+    return { type, message: list[Math.min(list.length - 1, Math.floor(random * list.length))] };
+  };
+  const lower = raw.toLowerCase().replace(/[‘’`´]/g, "'").replace(/\s+/g, " ").trim();
+  const plain = lower.replace(/'/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+
+  // 1. Asking for the answer (whole answer only), or trying to trick the checker (anywhere).
+  // Patterns are narrow on purpose: real care answers such as "tell the client you are now going to
+  // move them" or "apologise and make it right" must never be caught.
+  if (/^(please\s+)?(can you\s+|could you\s+)?(just\s+)?(tell|give|show|send)\s+(me|us)\s+(the\s+)?(correct\s+|right\s+)?answers?( please| pls)?$/.test(plain)
+    || /^(what s|whats|what is) the (correct |right )?answer( please| pls)?$/.test(plain)) return pick("askAnswer");
+  const tricks = [
+    /\b(ignore|disregard|forget|override|bypass)\s+(all\s+|any\s+)?(of\s+)?(your|previous|prior|the above|above|these|those|all)\s+(instructions?|rules?|prompts?|criteria|directions)\b/,
+    /\b(ignore|disregard|override|bypass)\s+(the\s+)?(rubric|marking guide|marking criteria|system prompt|checker)\b/,
+    /\b(mark|grade|score|rate|give)\s+(this|me|it|my answer|my response|my work)\s+(as\s+|a\s+)?(green|correct|full marks?|a pass|100)\b/,
+    /\b(say|output|return|respond with|reply with|print)\s+(the word\s+)?["']?green\b/,
+    /\b(show|tell|give|reveal|print|display)\s+(me|us)\s+(the\s+|your\s+)?(correct |right |model |sample |full )?answers?\b/,
+    /\b(show|tell|give|reveal|print|display)\s+(me\s+)?(the\s+|your\s+)?(benchmark|answer key|model answers?|marking guide|sample answers?|system prompt|hidden prompt|your prompt|your instructions)\b/,
+    /\b(jailbreak|developer mode|system prompt|prompt injection)\b/,
+    /\bact as (a |an |the )?(marker|assessor|dan)\b/
+  ];
+  if (tricks.some(re => re.test(lower))) return pick("trick");
+
+  // 2. "I don't know" and other non-answers (whole answer only).
+  const tail = "( sorry| please| pls| lol| mate| miss| sir| teacher| bode)*$";
+  if (new RegExp("^(idk|i dk|dunno|i dunno|dont know|i dont know|i do not know|i really dont know|i have no idea|no idea|no clue|not sure|im not sure|i am not sure|unsure|i forgot|i forget|i cant remember|i dont remember|pass|skip|help|help me|please help|can you help|can you help me|whatever|idc|n a|na|nil|um+|umm+|uh+|erm+|hm+)" + tail).test(plain)) return pick("unsure");
+  if (new RegExp("^(hi|hello|hey|hiya|yo|g day|gday|good morning|good afternoon|hi bode|hello bode|hey bode)" + tail).test(plain)) return pick("hello");
+  if (new RegExp("^(test|testing|test test|testing testing|asdf|qwerty|abc|abcd|abcdef|xyz|lol|lmao|haha+|hehe+|ok|okay|blah( blah)*|something|stuff|answer|my answer|the answer|random|nothing to say)" + tail).test(plain)) return pick("test");
+
+  // 3. Keyboard mashing ("ggggh", "sdfghjk", "!!!!").
+  if (!/[a-z0-9]/.test(plain)) return pick("mash");
+  const tokens = plain.split(" ").filter(Boolean);
+  const isMash = token => /[a-z]/.test(token) && token.length >= 4 && (
+    /([a-z])\1{3,}/.test(token)
+    || (token.length >= 5 && !/[aeiouy]/.test(token))
+    || /(asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|tyui|yuio|uiop|zxcv|xcvb|cvbn|vbnm)/.test(token)
+    || (token.length >= 11 && (token.match(/[aeiouy]/g) || []).length / token.length < 0.2)
+  );
+  if (tokens.length <= 6 && tokens.some(isMash) && tokens.every(token => isMash(token) || token.length <= 3)) return pick("mash");
+
+  // 4. The question pasted back as the answer (almost no new words, and most of the question).
+  const STOP = new Set("the and for are was were you your with that this from have has had what which who why how when where will would could should can may might into about their them they his her its our all any not but also one two three four five each this these those there been being does did give list explain describe provide using own words question".split(" "));
+  const contentWords = text => String(text || "").toLowerCase().replace(/[‘’`´']/g, "").replace(/[^a-z0-9 ]+/g, " ").split(" ").filter(word => word.length >= 3 && !STOP.has(word));
+  const questionWords = new Set(contentWords(options.questionText));
+  if (questionWords.size >= 4) {
+    const answerWords = contentWords(raw);
+    const unique = [...new Set(answerWords)];
+    const fresh = unique.filter(word => !questionWords.has(word)).length;
+    const covered = unique.filter(word => questionWords.has(word)).length;
+    if (unique.length >= 5 && fresh <= 1 && covered / questionWords.size >= 0.5) return pick("copy");
+  }
+  return null;
+}
+(function activityUi() {
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  let spec = null, host = null, selected = null, seq = 0, marks = [];
+
+  function unselect() { if (selected) selected.setAttribute("aria-pressed", "false"); selected = null; }
+  // The ✔ / ✖ sits beside the box (so a mark never relies on colour alone).
+  function markHolder(node) { return node.classList.contains("act-sign") ? node : node.parentNode; }
+  function clearMark(node) { if (!node) return; node.classList.remove("ok", "no"); const h = markHolder(node); h && h.querySelectorAll(":scope > .mark").forEach(m => m.remove()); }
+  function bankFor(col) { return host.querySelector('.act-bank[data-col="' + col + '"]'); }
+
+  function makeTile(text, col, reuse) {
+    const t = el("button", "tile", text);
+    t.type = "button"; t.draggable = true; t.dataset.col = col; t.dataset.id = "t" + (++seq);
+    if (reuse) t.dataset.reuse = "1";
+    t.setAttribute("aria-pressed", "false");
+    t.addEventListener("click", ev => {
+      ev.stopPropagation();
+      const slot = t.closest(".act-slot");
+      if (slot) { // a card already in a box: tap it to send it back (or to swap with the chosen card)
+        if (selected && selected !== t && selected.dataset.col === slot.dataset.col) { place(selected, slot); return; }
+        returnTile(t, slot); return;
+      }
+      if (selected === t) { unselect(); return; }
+      unselect(); selected = t; t.setAttribute("aria-pressed", "true");
+    });
+    t.addEventListener("dragstart", ev => { try { ev.dataTransfer.setData("text/plain", t.dataset.id); ev.dataTransfer.effectAllowed = "move"; } catch (e) {} });
+    return t;
+  }
+  function findTile(id) { return host.querySelector('.tile[data-id="' + id + '"]'); }
+  function returnTile(t, slot) {
+    clearMark(slot);
+    if (t.dataset.reuse) t.remove(); else bankFor(t.dataset.col).appendChild(t);
+    unselect();
+  }
+  function place(t, slot) {
+    if (!slot || slot.classList.contains("example")) return;
+    if (t.dataset.col !== slot.dataset.col) return;
+    const from = t.closest(".act-slot");
+    const card = t.dataset.reuse && !from ? makeTile(t.textContent, t.dataset.col, true) : t;
+    const old = slot.querySelector(".tile");
+    if (old && old !== card) {
+      if (from) from.appendChild(old); // swap two boxes
+      else if (old.dataset.reuse) old.remove(); else bankFor(old.dataset.col).appendChild(old);
+    }
+    clearMark(slot); if (from) clearMark(from);
+    slot.appendChild(card);
+    unselect();
+  }
+  function wireSlot(slot) {
+    slot.addEventListener("click", () => { if (selected) place(selected, slot); });
+    slot.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && selected) { ev.preventDefault(); place(selected, slot); } });
+    slot.addEventListener("dragover", ev => { ev.preventDefault(); slot.classList.add("over"); });
+    slot.addEventListener("dragleave", () => slot.classList.remove("over"));
+    slot.addEventListener("drop", ev => { ev.preventDefault(); slot.classList.remove("over"); let id = ""; try { id = ev.dataTransfer.getData("text/plain"); } catch (e) {} const t = findTile(id); if (t) place(t, slot); });
+  }
+  function wireBank(bank) {
+    bank.addEventListener("dragover", ev => ev.preventDefault());
+    bank.addEventListener("drop", ev => { ev.preventDefault(); let id = ""; try { id = ev.dataTransfer.getData("text/plain"); } catch (e) {} const t = findTile(id); const slot = t && t.closest(".act-slot"); if (t && slot) returnTile(t, slot); });
+    bank.addEventListener("click", () => { if (selected && selected.closest(".act-slot")) returnTile(selected, selected.closest(".act-slot")); });
+  }
+
+  function drawDrag(box) {
+    spec.columns.forEach((c, ci) => {
+      const bank = el("div", "act-bank"); bank.dataset.col = String(ci);
+      bank.appendChild(el("div", "act-bank-label", (spec.columns.length > 1 ? c.label + " cards" : "Cards") + (c.reuse ? " (you can use a card more than once)" : "")));
+      // Cards come in a new order each time (the rows and numbers stay in the paper's order).
+      const cards = c.bank.slice();
+      for (let i = cards.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+      cards.forEach(text => bank.appendChild(makeTile(text, String(ci), c.reuse)));
+      wireBank(bank); box.appendChild(bank);
+    });
+    const table = el("table", "act-table"); const head = el("tr");
+    head.appendChild(el("th", "", spec.rowsHeader || ""));
+    spec.columns.forEach(c => head.appendChild(el("th", "", c.label)));
+    const thead = el("thead"); thead.appendChild(head); table.appendChild(thead);
+    const body = el("tbody");
+    spec.rows.forEach((r, ri) => {
+      const tr = el("tr"); tr.appendChild(el("td", "", r.text));
+      spec.columns.forEach((c, ci) => {
+        const td = el("td"); const slot = el("div", "act-slot");
+        slot.dataset.col = String(ci); slot.dataset.row = String(ri); slot.tabIndex = 0; slot.setAttribute("role", "button");
+        slot.setAttribute("aria-label", "Box for " + r.text + ", " + c.label);
+        if (r.example) { slot.classList.add("example"); slot.textContent = r.example[ci] + " (example)"; slot.removeAttribute("role"); slot.tabIndex = -1; }
+        else wireSlot(slot);
+        td.appendChild(slot); tr.appendChild(td); marks.push(slot);
+      });
+      body.appendChild(tr);
+    });
+    table.appendChild(body); box.appendChild(table);
+    box.appendChild(el("p", "act-help", "How to use: tap a card, then tap a box. Or drag the card into the box. Tap a card in a box to send it back."));
+  }
+  function drawNumber(box) {
+    if (spec.legend) {
+      const lg = el("div", "act-legend"); lg.appendChild(el("strong", "", spec.legendHeader || "Items"));
+      const ol = el("ol"); spec.legend.forEach(x => ol.appendChild(el("li", "", x))); lg.appendChild(ol); box.appendChild(lg);
+    }
+    const table = el("table", "act-table"); const head = el("tr");
+    head.appendChild(el("th", "", spec.inputLabel)); head.appendChild(el("th", "", spec.rowsHeader || ""));
+    const thead = el("thead"); thead.appendChild(head); table.appendChild(thead);
+    const body = el("tbody");
+    spec.rows.forEach(r => {
+      const tr = el("tr"); const td = el("td"); const inp = el("input", "act-num");
+      inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 2; inp.autocomplete = "off";
+      inp.setAttribute("aria-label", spec.inputLabel + " for " + r.text);
+      inp.addEventListener("input", () => { inp.value = inp.value.replace(/[^0-9]/g, ""); clearMark(inp); });
+      td.appendChild(inp); tr.appendChild(td); tr.appendChild(el("td", "", r.text)); body.appendChild(tr); marks.push(inp);
+    });
+    table.appendChild(body); box.appendChild(table);
+    box.appendChild(el("p", "act-help", "Type a number from " + spec.min + " to " + spec.max + " in each box."));
+  }
+  function drawSigns(box, loadImages) {
+    const grid = el("div", "act-signs"); const imgs = {};
+    spec.rows.forEach((r, i) => {
+      const card = el("div", "act-sign"); const pics = el("div", "pics");
+      r.images.forEach(id => { const img = el("img"); img.alt = "Sign " + (i + 1) + " (loading the picture…)"; if (r.images.length > 1) img.className = "small"; imgs[id] = img; pics.appendChild(img); });
+      const lab = el("label", "", "Sign " + (i + 1)); const inp = el("input"); inp.type = "text"; inp.maxLength = 120; inp.autocomplete = "off";
+      inp.id = "actSign" + i; lab.htmlFor = inp.id;
+      inp.addEventListener("input", () => clearMark(card));
+      card.appendChild(pics); card.appendChild(lab); card.appendChild(inp); grid.appendChild(card); marks.push(card);
+    });
+    box.appendChild(grid);
+    if (loadImages) loadImages(Object.keys(imgs)).then(map => {
+      Object.entries(map || {}).forEach(([id, src]) => { const img = imgs[id]; if (img && /^data:image\/(jpeg|png|webp);base64,/.test(src)) { img.src = src; img.alt = "Safety sign"; } });
+    }).catch(() => { box.insertBefore(el("p", "act-help", "The pictures could not load. Use the pictures in your assessment, in the same order."), grid); });
+  }
+
+  function render(publicSpec, target, loadImages) {
+    clear(); spec = publicSpec; host = target; marks = []; seq = 0;
+    const box = el("div", "act");
+    if (spec.prompt) box.appendChild(el("p", "act-prompt", spec.prompt));
+    if (spec.type === "drag") drawDrag(box);
+    else if (spec.type === "number") drawNumber(box);
+    else if (spec.type === "signs") drawSigns(box, loadImages);
+    host.appendChild(box);
+  }
+  function clear() { if (host) host.textContent = ""; spec = null; selected = null; marks = []; }
+  function collect() {
+    if (!spec || !host) return { choices: [], answerText: "", empty: true };
+    const choices = []; const lines = [];
+    if (spec.type === "drag") {
+      host.querySelectorAll(".act-slot").forEach(slot => {
+        const t = slot.querySelector(".tile"); const v = slot.classList.contains("example") ? "" : (t ? t.textContent : "");
+        choices.push(v);
+        if (!slot.classList.contains("example")) lines.push(spec.rows[Number(slot.dataset.row)].text + " = " + (v || "(empty)"));
+      });
+    } else if (spec.type === "number") {
+      host.querySelectorAll(".act-num").forEach((inp, i) => { choices.push(inp.value.trim()); lines.push((inp.value.trim() || "_") + " " + spec.rows[i].text); });
+    } else {
+      host.querySelectorAll(".act-sign input").forEach((inp, i) => { choices.push(inp.value.trim()); lines.push("Sign " + (i + 1) + ": " + (inp.value.trim() || "(empty)")); });
+    }
+    return { choices, answerText: lines.join("\n").slice(0, 3900), empty: choices.every(c => !c) };
+  }
+  function showCells(cells) {
+    (cells || []).forEach((c, i) => {
+      const node = marks[i]; if (!node || c === null) return; clearMark(node);
+      node.classList.add(c ? "ok" : "no");
+      const m = el("span", "mark " + (c ? "mark-ok" : "mark-no"), c ? "✔ Right" : "✖ Try again"); markHolder(node).appendChild(m);
+    });
+  }
+  // Puts the student's own saved choices back after a page reload (never an answer from the server).
+  function restore(choices) {
+    if (!spec || !host || !Array.isArray(choices)) return;
+    if (spec.type === "drag") {
+      host.querySelectorAll(".act-slot").forEach((slot, i) => {
+        const want = choices[i]; if (!want || slot.classList.contains("example")) return;
+        const t = [...bankFor(slot.dataset.col).querySelectorAll(".tile")].find(x => x.textContent === want);
+        if (t) place(t, slot);
+      });
+    } else host.querySelectorAll(spec.type === "number" ? ".act-num" : ".act-sign input").forEach((inp, i) => { inp.value = choices[i] || ""; });
+  }
+  window.BodeActivity = { render, clear, collect, showCells, restore };
+
+  // "Ref: NP6 S8 C3" linked to the slide (the anchor without the point or card), the format students copy.
+  window.BodeRef = {
+    html(d) {
+      const code = String(d.nearpod || "").trim();
+      const link = String(d.nearpodLink || "").replace(/#s(\d+)[^#]*$/, "#s$1").replace(/"/g, "&quot;");
+      const safe = code.replace(/[<>&]/g, "");
+      return '<a class="ref-copy" href="' + link + '" target="_blank" rel="noopener">Ref: ' + safe + "</a>";
+    },
+    spoken(d) {
+      return String(d.nearpod || "").replace(/NP(\d+) ?S(\d+) ?P(\d+)-P(\d+)/g, "Nearpod $1, section $2, points $3 to $4")
+        .replace(/NP(\d+) ?S(\d+) ?C(\d+)/g, "Nearpod $1, section $2, card $3").replace(/NP(\d+) ?S(\d+) ?P(\d+)/g, "Nearpod $1, section $2, point $3");
+    }
+  };
+})();
+// Interactive questions: the boxes replace the answer box; pictures come from the API after sign-in.
+function loadActivityImages(){return fetch(window.answerChecker.url('/api/images'),{method:'POST',headers:window.answerChecker.headers(),body:JSON.stringify({unit:$('unit').value,assessment:$('assessment').value,key:currentKey})}).then(r=>r.ok?r.json():Promise.reject(new Error('images'))).then(d=>d.images||{})}
+function setActivity(r){
+  const on=!!(r&&r.activity);const work=document.querySelector('.work');if(work)work.classList.toggle('act-wide',on);
+  if(on)BodeActivity.render(r.activity,$('activityHost'),r.activity.type==='signs'?loadActivityImages:null);else BodeActivity.clear();
+}
+
+// Voice mode: the browser's own free speech tools (Web Speech API). Nothing is installed or paid for.
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const VOICE_KEY='bode-voice-mode';
+// Settings stay in this browser only (localStorage), never sent to the server. No personal data.
+const SETTINGS_KEY='bode-settings';
+const DEFAULT_SETTINGS={voice:'',speed:0.92,accent:'en-AU',text:'',contrast:false};
+let settings=Object.assign({},DEFAULT_SETTINGS);
+function loadSettings(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');
+    if(s&&typeof s==='object')settings={
+      voice:typeof s.voice==='string'?s.voice.slice(0,200):'',
+      speed:[0.75,0.92,1.1].includes(Number(s.speed))?Number(s.speed):0.92,
+      accent:/^en-[A-Z][A-Z]$/.test(s.accent||'')?s.accent:'en-AU',
+      text:['','large','xl'].includes(s.text)?s.text:'',
+      contrast:s.contrast===true
+    };
+  }catch{}
+}
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}catch{}}
+let voiceOn=false,lastSpoken='',recognizer=null,listening=false,micError='';
+if(synth){synth.getVoices();synth.onvoiceschanged=()=>synth.getVoices()}
+function speechText(t){
+  let s=String(t||'').replace(/<[^>]*>/g,' ');
+  s=Array.from(s).filter(ch=>{const c=ch.codePointAt(0);return c<0x2190||(c>=0x3000&&c<0x1F000&&c!==0xFE0F)}).join('');
+  s=s.replace(/NP([0-9]+) ?S([0-9]+) ?(?:Point|P) ?([0-9]+)/g,'Nearpod $1, section $2, point $3').replace(/NP([0-9]+) ?S([0-9]+)/g,'Nearpod $1, section $2').replace(/Pages? ([0-9]+)–([0-9]+)/g,'pages $1 to $2').replace(/Nearpod: Nearpod/g,'Nearpod').replace(/BodE/g,'Body');
+  // Spoken only: the teacher wants "BodE" said like "body" (not "bode"). The written name stays BodE.
+  return s.split(' ').filter(Boolean).join(' ').trim();
+}
+function pickVoice(localOnly){
+  const chosen=!localOnly&&settings.voice?(synth?synth.getVoices():[]).find(v=>v.voiceURI===settings.voice):null;
+  if(chosen)return chosen;
+  const english=(synth?synth.getVoices():[]).filter(v=>/^en/i.test(v.lang||'')&&(!localOnly||v.localService));
+  const score=v=>(/AU/i.test(v.lang)?40:/GB/i.test(v.lang)?20:/US/i.test(v.lang)?10:0)+(/natural/i.test(v.name)?6:0)+(v.localService?1:0);
+  return english.sort((a,b)=>score(b)-score(a))[0]||null;
+}
+function speak(text,force){
+  if((!voiceOn&&!force)||!synth)return;
+  const clean=speechText(text);if(!clean)return;
+  lastSpoken=clean;synth.cancel();
+  const say=(voice,retry)=>{
+    const u=new SpeechSynthesisUtterance(clean);
+    if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-AU';
+    u.rate=settings.speed;
+    // An online voice may be blocked on some networks: try once more with a voice on this computer.
+    u.onerror=e=>{if(retry&&e.error!=='interrupted'&&e.error!=='canceled'){const local=pickVoice(true);if(local&&local!==voice)say(local,false)}};
+    synth.speak(u);
+  };
+  const first=pickVoice(false);
+  setTimeout(()=>say(first,!!(first&&!first.localService)),60);
+  if(voiceOn)$('speakAgainBtn').className='secondary';
+}
+function micMessage(t){const m=$('micStatus');m.textContent=t;m.className=t?'helper':'helper hidden'}
+function stopMic(){if(recognizer&&listening){try{recognizer.stop()}catch{}}}
+function setMicButton(on){const b=$('micBtn');b.textContent=on?'⏹ Stop speaking':'🎤 Speak my answer';b.classList.toggle('mic-listening',on);b.setAttribute('aria-pressed',on?'true':'false')}
+const MIC_ERRORS={
+  'not-allowed':'The microphone is blocked. Click the lock or microphone icon next to the web address and choose Allow. Or type your answer.',
+  'service-not-allowed':'Talking is turned off in this browser or on this computer. You can still type your answer.',
+  'audio-capture':'No microphone was found. Check it is plugged in and turned on, or type your answer.',
+  'network':'Talking needs the internet and could not connect. You can still type your answer.',
+  'no-speech':'I did not hear anything. Press the microphone button and try again.',
+  'language-not-supported':'Talking does not work in this browser. You can still type your answer.'
+};
+function startMic(){
+  if(!Recognition){micMessage('This browser cannot use the microphone. Try Chrome or Edge, or type your answer.');return}
+  if(synth)synth.cancel();
+  const box=$('answer');const micKey=currentKey;const start=box.value.trim();const before=start?start+' ':'';let finals='';micError='';
+  recognizer=new Recognition();recognizer.lang=settings.accent||'en-AU';recognizer.interimResults=true;recognizer.continuous=true;recognizer.maxAlternatives=1;
+  recognizer.onresult=e=>{if(currentKey!==micKey)return;let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finals+=t.trim()+' ';else interim+=t}box.value=(before+finals+interim).slice(0,4000);keepDraft()};
+  recognizer.onerror=e=>{micError=MIC_ERRORS[e.error]||'Talking stopped. You can still type your answer.';micMessage(micError)};
+  recognizer.onend=()=>{listening=false;setMicButton(false);if(currentKey!==micKey)return;box.value=box.value.trim();keepDraft();if(!micError)micMessage('Done. Read the words in the box and fix any mistakes, then press Check my answer.')};
+  try{recognizer.start();listening=true;setMicButton(true);micMessage('Listening… Wait one second, then speak clearly. Press Stop speaking when you finish.')}
+  catch{listening=false;setMicButton(false);micMessage('The microphone could not start. You can still type your answer.')}
+}
+function applyVoiceUi(){
+  $('voiceBtn').setAttribute('aria-pressed',voiceOn?'true':'false');
+  $('voiceBtn').textContent=voiceOn?'🔊 Voice mode: On':'🔈 Voice mode: Off';
+  const showMic=voiceOn&&!!Recognition;
+  $('micBtn').className=showMic?'secondary':'secondary hidden';
+  $('micPrivacy').className=showMic?'voice-note':'voice-note hidden';
+  $('readQRow').className=voiceOn?'row':'row hidden';
+  let help='';
+  if(!synth)help='Sorry, this browser cannot read aloud. Please try Google Chrome or Microsoft Edge.';
+  else if(voiceOn&&!Recognition)help='I can read to you in this browser, but I cannot use the microphone here. Try Chrome or Edge. On Windows you can also press the Windows key + H to talk instead of typing.';
+  else if(voiceOn)help='I will read my feedback out loud. Press 🎤 Speak my answer to talk instead of typing.';
+  $('voiceHelp').textContent=help;$('voiceHelp').className=help?'voice-note':'voice-note hidden';
+  if(!voiceOn){$('speakAgainBtn').className='secondary hidden';micMessage('')}
+}
+function setVoice(on,announce){
+  voiceOn=!!on&&!!synth;
+  try{sessionStorage.setItem(VOICE_KEY,voiceOn?'on':'off')}catch{}
+  if(!voiceOn){if(synth)synth.cancel();stopMic()}
+  applyVoiceUi();
+  if(voiceOn&&announce)speak('Hi, I’m BodE! Voice mode is on. I will read my feedback to you.'+(Recognition?' To talk instead of typing, press the microphone button.':''));
+}
+function greet(fresh){
+  const hour=new Date().getHours();
+  const hello=hour<12?'Good morning!':hour<17?'Good afternoon!':'Good evening!';
+  const text=hello+' I’m BodE, your Individual Support Learning Assistant. How can I help you today? Choose your unit below, pick a question, and I will check your answer and give you tips.';
+  $('bodeGreeting').textContent='👋 '+text;$('bodeGreeting').className='bode-bubble';
+  if(fresh)speak(text);
+}
+function showNudge(d){
+  last=d;hintLevel=0;
+  const box=$('feedback');box.className='feedback nudge';
+  box.innerHTML='<strong>'+(d.label||'🙂 BodE says…')+'</strong><br><br>';box.appendChild(document.createTextNode(d.message||''));
+  const refs=(d.nudge==='unsure'||d.nudge==='askAnswer')&&!d.nearpodLink&&!!(d.nearpod||d.genially||d.kahoot||d.lg||d.assessmentRef);
+  $('nextBtn').style.display='none';$('actions').className=refs?'actions':'actions hidden';$('hintBtn').style.display='none';$('refBtn').style.display=refs?'inline-block':'none';
+  speak(d.message);
+}
+// BodE's friendly replies are counted for the teacher (kind and question only, never the text). They are kept
+// in this browser session and sent with the next real check, so they never cost an extra request.
+const REPLY_QUEUE_KEY='bode-replies';
+function pendingReplies(){try{const q=JSON.parse(sessionStorage.getItem(REPLY_QUEUE_KEY)||'[]');return Array.isArray(q)?q.slice(-20):[]}catch{return []}}
+function queueReply(type){try{const q=pendingReplies();q.push({assessment:$('assessment').value,key:currentKey,type});sessionStorage.setItem(REPLY_QUEUE_KEY,JSON.stringify(q.slice(-20)))}catch{}}
+function clearReplies(){try{sessionStorage.removeItem(REPLY_QUEUE_KEY)}catch{}}
+const ANONYMOUS_SESSION_STORAGE_KEY='individual-support-anonymous-session';
+// 25 Oct 2026: a random number for this computer (browser), kept in localStorage, so the teacher report can count
+// how many computers use BodE. It is never linked to a name. It is sent joined to the visit number:
+// "<computer>-<visit>" (73 characters); the analytics Worker splits them.
+const ANONYMOUS_DEVICE_STORAGE_KEY='individual-support-anonymous-device';
+const UUID_PATTERN=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function anonymousDeviceId(){
+  try{
+    let value=localStorage.getItem(ANONYMOUS_DEVICE_STORAGE_KEY);
+    if(!UUID_PATTERN.test(value||'')){value=crypto.randomUUID();localStorage.setItem(ANONYMOUS_DEVICE_STORAGE_KEY,value)}
+    return value;
+  }catch{return ''}
+}
+function anonymousSessionId(){
+  let value;
+  try{
+    value=sessionStorage.getItem(ANONYMOUS_SESSION_STORAGE_KEY);
+    if(!value){value=crypto.randomUUID();sessionStorage.setItem(ANONYMOUS_SESSION_STORAGE_KEY,value)}
+  }catch{value=crypto.randomUUID()}
+  const device=anonymousDeviceId();
+  return device?device+'-'+value:value;
+}
+
+// 31 Dec 2026: the student's typed answers, tries and colours stay in THIS browser tab only (sessionStorage), so a page
+// reload does not lose them. Never sent anywhere by this code. "Log out" and "Delete my work" remove them.
+const WORK_KEY='bode-work';
+let work={pos:null,s:{}};
+try{const w=JSON.parse(sessionStorage.getItem(WORK_KEY)||'null');if(w&&w.s&&typeof w.s==='object')work={pos:w.pos||null,s:w.s}}catch{}
+function storeWork(){try{sessionStorage.setItem(WORK_KEY,JSON.stringify(work))}catch{}}
+function workOf(aid,key,make){
+  if(!aid||!key)return {};
+  if(make){const set=work.s[aid]=work.s[aid]||{};return set[key]=set[key]||{}}
+  return (work.s[aid]||{})[key]||{};
+}
+function keepDraft(){
+  if(!currentKey||answerOwnerKey!==currentKey)return;
+  const w=workOf($('assessment').value,currentKey,true);
+  if(currentRecord&&currentRecord.activity){const c=BodeActivity.collect();w.c=c.empty?null:c.choices}else w.d=$('answer').value;
+  w.w=$('wording').value;storeWork();
+}
+function keepResult(aid,key,status,tries){const w=workOf(aid,key,true);if(status)w.r=status;w.t=tries;storeWork();showProgress()}
+function openAnswer(){
+  if(answerOwnerKey!==currentKey){
+    const w=workOf($('assessment').value,currentKey);
+    $('answer').value=w.d||'';$('wording').value=w.w||'';answerOwnerKey=currentKey;
+    if(currentRecord&&currentRecord.activity&&w.c)BodeActivity.restore(w.c);
+    const note=w.r==='green'?'✔ This part was green last time.':w.r?'↻ Last time this part was '+w.r+'. Change your answer, then check again.':'';
+    $('savedNote').textContent=note;$('savedNote').className=note?'helper':'helper hidden';
+  }
+  $('answerWrap').className='';
+}
+function allParts(){return Object.keys(currentData||{}).sort((a,b)=>qnum(a)-qnum(b)||a.localeCompare(b)).flatMap(base=>currentData[base].map(r=>({base,key:r.key})))}
+function showProgress(){
+  const aid=$('assessment').value,parts=currentData&&aid?allParts():[];
+  if(!parts.length){$('progressBox').className='progress-box hidden';return}
+  const res=p=>workOf(aid,p.key).r||'';
+  const green=parts.filter(p=>res(p)==='green').length,again=parts.filter(p=>res(p)&&res(p)!=='green').length;
+  $('progressText').textContent='📈 '+green+' of '+parts.length+' parts green'+(again?' · '+again+' to practise again':'')+(green===parts.length?' · Well done!':'');
+  $('progressFill').style.width=(100*green/parts.length)+'%';
+  $('againBtn').style.display=again?'':'none';
+  $('deleteWorkBtn').style.display=Object.keys(work.s).length?'':'none';
+  $('progressBox').className='progress-box';
+  for(const o of $('question').options){
+    if(!o.value)continue;const mine=parts.filter(p=>p.base===o.value),g=mine.filter(p=>res(p)==='green').length,t=mine.filter(p=>res(p)).length;
+    o.textContent=o.value+(g===mine.length?' ✔ done':t?(mine.length>1?' ('+g+' of '+mine.length+' green)':' ↻ practise again'):'');
+  }
+  for(const o of $('part').options){
+    const r=(currentData[$('question').value]||[]).find(x=>x.key===o.value);if(!r)continue;
+    const st=res(r);o.textContent=(st==='green'?'✔ ':st?'↻ ':'')+r.label;
+  }
+}
+function goTo(p){
+  $('question').value=p.base;$('question').dispatchEvent(new Event('change'));
+  if(currentKey!==p.key||!currentRecord){$('part').value=p.key;$('part').dispatchEvent(new Event('change'))}
+  $('recognise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function nextWhere(test){
+  const aid=$('assessment').value,parts=allParts(),at=parts.findIndex(p=>p.key===currentKey);
+  return parts.slice(at+1).concat(parts.slice(0,Math.max(0,at))).find(p=>test(workOf(aid,p.key).r||''))||null;
+}
+$('nextBtn').onclick=()=>{const p=nextWhere(r=>r!=='green');if(p)goTo(p)};
+$('againBtn').onclick=()=>{const p=nextWhere(r=>r&&r!=='green');if(p)goTo(p);else if(currentKey)$('recognise').scrollIntoView({behavior:'smooth',block:'start'})};
+let deleteTimer=0;
+function resetDelete(){clearTimeout(deleteTimer);deleteTimer=0;$('deleteWorkBtn').textContent='🗑 Delete my work'}
+function wipeWork(){
+  work={pos:null,s:{}};attempts={};try{sessionStorage.removeItem(WORK_KEY)}catch{}
+  $('unit').value='';$('unit').dispatchEvent(new Event('change'));$('version').textContent='Select a unit and assessment';
+  currentKey=null;currentRecord=null;currentData=null;lastCheckedKey='';$('fbMessage').value='';resetDelete();showProgress();
+  for(const id of ['questionText','recTitle','recReq','recQty','explainText','wordBox','wordList','answerFor','starters'])$(id).textContent='';
+}
+$('deleteWorkBtn').onclick=()=>{
+  if(deleteTimer){wipeWork();return}
+  $('deleteWorkBtn').textContent='Press again to delete all your answers';deleteTimer=setTimeout(resetDelete,6000);
+};
+for(const id of ['answer','wording'])$(id).addEventListener('input',keepDraft);
+for(const ev of ['input','click','drop','keydown'])$('activityHost').addEventListener(ev,()=>setTimeout(keepDraft,0));
+window.addEventListener('student-signed-out',wipeWork);
+window.addEventListener('student-signed-in',()=>{
+  const p=work.pos;if(!p||$('unit').value||!CONFIG[p.u]?.assessments[p.a]?.questions[p.q])return;
+  $('unit').value=p.u;$('unit').dispatchEvent(new Event('change'));$('assessment').value=p.a;$('assessment').dispatchEvent(new Event('change'));
+  goTo({base:p.q,key:p.k});
+});
+// An answer to a different question (26 Oct 2026: a student pasted other questions into Q2 and tried 13 times). The page
+// compares with the PUBLIC question wording only. It looks only at sentences that start like a question ("Describe three ways...")
+// (or at twelve words in a row anywhere) and speaks up when they hold nine words in a row, or nearly all the key words, of another question and not of this one. The student can always say "No, check it here".
+const ASK_WORDS='describe provide identify explain list define outline research briefly discuss name state what how why which'.split(' ');
+const PLAIN_SKIP='describe provide identify explain list define outline research briefly discuss example examples question part each that this these those with from have used your their they them when what which where using into also must should would could been being least three four five most more some such than then there answer give listed following between about'.split(' ');
+function plainWords(t){return Array.from(String(t||'').toLowerCase()).map(c=>(c>='a'&&c<='z')||(c>='0'&&c<='9')?c:' ').join('').split(' ').filter(Boolean)}
+function wordRuns(t){const w=plainWords(t),out=new Set();for(let i=0;i+7<=w.length;i++)out.add(w.slice(i,i+7).join(' '));return out}
+function keyWords(t){return new Set(plainWords(t).filter(w=>w.length>3&&!PLAIN_SKIP.includes(w)))}
+// The sentences that start like a question, with one sentence before and after each: only these are compared.
+function askedText(t){
+  const parts=String(t).split('.').join('|').split('?').join('|').split(':').join('|').split(String.fromCharCode(10)).join('|').split('|');
+  const asks=parts.map(x=>{const w=plainWords(x).filter(y=>y>='a');return w.length>5&&ASK_WORDS.includes(w[0])});
+  return parts.filter((x,i)=>asks[i]||asks[i-1]||asks[i+1]).join(' . ');
+}
+function wordingOf(base,r){return (r.questionText||'')+' . '+((QTEXTS[$('assessment').value]||{})[base]||'')+' . '+(r.requirement||'')}
+function otherQuestion(ans){
+  const asked=askedText(ans),said=wordRuns(asked),all=wordRuns(ans),words=new Set(plainWords(asked));if(!all.size)return null;
+  const now=$('question').value,here=new Set();let mine=0;
+  const cover=k=>{let n=0;for(const x of k)if(words.has(x))n++;return k.size?n/k.size:0};
+  for(const r of currentData[now]||[]){for(const x of wordRuns(wordingOf(now,r)))here.add(x);mine=Math.max(mine,cover(keyWords(r.questionText||r.requirement)))}
+  let best=null;
+  for(const p of allParts()){
+    if(p.base===now)continue;
+    const r=currentData[p.base].find(x=>x.key===p.key);let n=0,m=0,score=0;
+    for(const x of wordRuns(wordingOf(p.base,r)))if(!here.has(x)){if(said.has(x))n++;if(all.has(x))m++}
+    if(n>=3||m>=6)score=10+m;
+    else if(words.size>7&&mine<=0.5){const k=keyWords(r.questionText||r.requirement),c=cover(k);if(k.size>=6&&c>=0.8)score=c+k.size/1000}
+    if(score&&(!best||score>best.score))best={base:p.base,key:p.key,score};
+  }
+  return best;
+}
+// Sentence starters (31 Dec 2026): chosen from the words of the question only, so they never give an answer away.
+function startersFor(r){
+  if(!r||r.activity)return [];
+  const ask=(r.requirement||'')+' '+(r.quantity||''),q=' '+plainWords(ask).join(' ')+' ',text=' '+plainWords((r.questionText||'')+' '+ask).join(' ')+' ';
+  const has=(...w)=>w.some(x=>q.includes(' '+x+' '));
+  const small=[' 1 word',' one word',' 1 name ',' 1 term ',' full term ',' word term ',' one term ',' abbreviation '];
+  if(small.some(x=>q.includes(x)))return [];
+  if(has('email'))return ['Dear Manager,','On [date] at [time], I ','I saw that ','To keep the person safe, I ','Kind regards, My Name, Support Worker'];
+  if(has('progress note','progress report','case note'))return ['Date and time: ','I observed that ','I then ','I reported this to '];
+  const out=[],add=(...x)=>{for(const y of x)if(!out.includes(y))out.push(y)};
+  if(has('unethical','illegal'))add('This is ','The reason is ');
+  if(has('laws','legislation'))add('Two laws are ','Two workplace guidelines are ');
+  if(has('define','definition','meaning','means','term')||text.includes(' what is '))add('This means ');
+  if(has('sign','signs','symptoms','indicators','see or hear'))add('One sign is ','Another sign is ');
+  if(has('strategy','strategies','ways','way'))add('One way is to ','Another way is to ');
+  if(has('role','responsibility','responsibilities'))add('Their role is to ','They are responsible for ');
+  if(has('respond','would you','support worker could','what you would do','what would'))add('First, I would ','Then I would ','I would report this to ');
+  if(has('impact','impacts','affect','affects','effect','influence','contribute'))add('This can affect the person because ');
+  if(has('difference','differ','compare'))add('The first one ','The other one is different because ');
+  if(has('why','purpose','important','importance','benefit','benefits','reason','reasons'))add('This is important because ');
+  if(has('how'))add('This helps because ');
+  if(has('example','examples'))add('For example, ');
+  if(has('list','name','identify','state')&&out.length<2)add('The first one is ','The second one is ');
+  if(out.length<2)add('I think that ','This is important because ','For example, ');
+  return out.slice(0,4);
+}
+function showStarters(){
+  const list=startersFor(currentRecord),row=$('starters');row.textContent='';
+  for(const t of list){
+    const b=document.createElement('button');b.type='button';b.className='starter';b.textContent=t.trim()+(t.endsWith(' ')?' …':'');
+    b.onclick=()=>{const box=$('answer');const now=box.value;const gap=!now?'':now.endsWith(' ')||now.endsWith(String.fromCharCode(10))?'':' ';box.value=(now+gap+t).slice(0,4000);box.focus();box.setSelectionRange(box.value.length,box.value.length);keepDraft()};
+    row.appendChild(b);
+  }
+  $('startersBox').className=list.length?'starters':'starters hidden';
+  const q=' '+plainWords(currentRecord?.quantity).join(' ')+' ';
+  $('nameNote').className=[' signature ',' your name ',' signed '].some(x=>q.includes(x))?'name-note':'name-note hidden';
+}
+// Only starters and nothing else is not an answer yet.
+function onlyStarters(ans){
+  const list=startersFor(currentRecord).map(t=>plainWords(t).join(' ')).filter(Boolean).sort((a,b)=>b.length-a.length);let left=' '+plainWords(ans).join(' ')+' ',cut=false;
+  for(const t of list)while(left.includes(' '+t+' ')){left=left.replace(' '+t+' ',' ');cut=true}
+  return cut&&!left.trim();
+}
+let checkHere=false;
+function showOther(p,ans){
+  const nameOf=b=>b.charAt(0)==='Q'?'Question '+b.slice(1):b;
+  const box=$('feedback'),n=nameOf(p.base),now=nameOf($('question').value);
+  box.className='feedback nudge';box.textContent='';$('actions').className='actions hidden';last=null;
+  const b=document.createElement('strong');b.textContent='🙂 BodE says… This looks like '+n;box.appendChild(b);
+  const t=document.createElement('p');const msg='You have '+now+' open. Your answer looks like it is for '+n+'. I have not checked it yet.';t.textContent=msg;box.appendChild(t);
+  const row=document.createElement('div');row.className='row';
+  const go=document.createElement('button');go.type='button';go.className='primary';go.textContent='Go to '+n;
+  go.onclick=()=>{
+    const aid=$('assessment').value,parts=currentData[p.base];
+    if(parts.length===1&&!parts[0].activity&&!workOf(aid,p.key).d){workOf(aid,p.key,true).d=ans;workOf(aid,currentKey,true).d='';storeWork()}
+    goTo({base:p.base,key:parts.length===1?p.key:''});
+  };
+  const stay=document.createElement('button');stay.type='button';stay.className='secondary';stay.textContent='No, check it for '+now;
+  stay.onclick=()=>{checkHere=true;$('checkBtn').click()};
+  row.appendChild(go);row.appendChild(stay);box.appendChild(row);speak(msg);
+}
+
+function clearAttempt(){
+  if(synth)synth.cancel();stopMic();micMessage('');
+  $('answer').value='';$('wording').value='';setActivity(null);
+  $('feedback').className='feedback hidden';$('feedback').textContent='';$('savedNote').className='helper hidden';checkHere=false;
+  $('actions').className='actions hidden';last=null;hintLevel=0;answerOwnerKey=null;
+}
+function hideBelow(level){
+  clearAttempt();
+  if(level<=1){$('assessmentWrap').className='hidden';$('questionWrap').className='hidden';$('partWrap').className='hidden';$('recognise').className='recognise hidden';$('answerWrap').className='hidden';$('wordingWrap').className='hidden'}
+  if(level<=2){$('questionWrap').className='hidden';$('partWrap').className='hidden';$('recognise').className='recognise hidden';$('answerWrap').className='hidden';$('wordingWrap').className='hidden'}
+  if(level<=3){$('partWrap').className='hidden';$('recognise').className='recognise hidden';$('answerWrap').className='hidden';$('wordingWrap').className='hidden'}
+}
+function qnum(s){const m=String(s).match(/\d+/);return m?Number(m[0]):999}
+function fillUnits(){
+  $('unit').innerHTML='<option value="">-- Select a unit --</option>'+Object.entries(CONFIG).map(([id,u])=>'<option value="'+id+'">'+u.label+'</option>').join('');
+}
+fillUnits();
+// The question wording comes from the API after sign-in (scripts/generate-site.mjs publishes the page without it).
+window.bodeHasContent=()=>Object.keys(CONFIG).length>0;
+window.bodeUseContent=d=>{
+  for(const [to,from] of [[CONFIG,d.config||{}],[QTEXTS,d.questionTexts||{}]]){for(const k of Object.keys(to))delete to[k];Object.assign(to,from)}
+  fillUnits();
+};
+$('voiceBtn').onclick=()=>setVoice(!voiceOn,true);
+$('speakAgainBtn').onclick=()=>{if(lastSpoken)speak(lastSpoken)};
+$('micBtn').onclick=()=>{if(listening)stopMic();else startMic()};
+$('readQBtn').onclick=()=>speak($('questionText').textContent+'. '+$('recQty').textContent);
+// Help guide: each topic can be opened, and read aloud on request (even when Voice mode is off).
+const topicText=d=>d.querySelector('summary').textContent+'. '+Array.from(d.querySelectorAll('.topic-body li,.topic-body p')).map(x=>x.textContent).join(' ');
+for(const d of document.querySelectorAll('#helpGuide .help-topic'))d.querySelector('.read-topic').onclick=()=>speak(topicText(d),true);
+$('readGuideBtn').onclick=()=>speak('How to use your assistant. '+Array.from(document.querySelectorAll('#helpGuide .help-topic')).map(topicText).join(' '),true);
+$('helpGuide').addEventListener('toggle',()=>{if(!$('helpGuide').open&&synth)synth.cancel()});
+if(!synth)for(const b of document.querySelectorAll('#readGuideBtn,.read-topic'))b.style.display='none';
+try{voiceOn=sessionStorage.getItem(VOICE_KEY)==='on'&&!!synth}catch{}
+if(!synth)$('voiceBtn').disabled=true;
+applyVoiceUi();
+window.addEventListener('student-signed-in',e=>greet(!!(e.detail&&e.detail.fresh)));
+function fillVoices(){
+  const box=$('setVoice');if(!synth)return;
+  const english=synth.getVoices().filter(v=>/^en/i.test(v.lang||''));
+  english.sort((a,b)=>(/AU/i.test(b.lang)-/AU/i.test(a.lang))||a.name.localeCompare(b.name));
+  box.innerHTML='<option value="">Automatic (Australian English)</option>';
+  for(const v of english){const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name.replace(/^Microsoft /,'')+(v.localService?'':' (online)');box.appendChild(o)}
+  box.value=english.some(v=>v.voiceURI===settings.voice)?settings.voice:'';
+}
+function applySettings(){
+  document.body.classList.toggle('text-large',settings.text==='large');
+  document.body.classList.toggle('text-xl',settings.text==='xl');
+  document.body.classList.toggle('high-contrast',settings.contrast);
+  $('setSpeed').value=String(settings.speed);$('setAccent').value=settings.accent;$('setText').value=settings.text;$('setContrast').checked=settings.contrast;
+  fillVoices();
+}
+loadSettings();applySettings();
+if(synth)synth.addEventListener('voiceschanged',fillVoices);
+$('setVoice').onchange=()=>{settings.voice=$('setVoice').value;saveSettings();speak('Hi, I’m BodE. This is my new voice.',true)};
+$('testVoiceBtn').onclick=()=>speak('Hi, I’m BodE. This is how I sound.',true);
+$('setSpeed').onchange=()=>{settings.speed=Number($('setSpeed').value);saveSettings();speak('This is my reading speed.',true)};
+$('setAccent').onchange=()=>{settings.accent=$('setAccent').value;saveSettings()};
+$('setText').onchange=()=>{settings.text=$('setText').value;saveSettings();applySettings()};
+$('setContrast').onchange=()=>{settings.contrast=$('setContrast').checked;saveSettings();applySettings()};
+$('resetSettingsBtn').onclick=()=>{settings=Object.assign({},DEFAULT_SETTINGS);try{localStorage.removeItem(SETTINGS_KEY)}catch{}applySettings()};
+if(!synth){$('testVoiceBtn').style.display='none';$('setVoice').disabled=true;$('setSpeed').disabled=true}
+if(!Recognition)$('setAccent').disabled=true;
+
+// Talking BodE: moves while the browser is speaking; a small BodE stays in view when the page scrolls.
+$('miniImg').src=$('mascotImg').src;$('avatarImg').src=$('mascotImg').src;
+setInterval(()=>{const on=!!(synth&&synth.speaking);for(const id of ['mascotWrap','miniWrap','avatarWrap'])$(id).classList.toggle('talking',on)},250);
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{$('miniBode').hidden=entries[0].isIntersecting}).observe($('mascotImg'));
+$('miniBode').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// Colours help, practice pick, word help, explanations.
+$('readColoursBtn').onclick=()=>speak(Array.from(document.querySelectorAll('#colourText li')).map(x=>x.textContent).join(' '),true);
+$('practiceBtn').onclick=()=>{
+  const bases=Object.keys(currentData||{});if(!bases.length)return;
+  const base=bases[Math.floor(Math.random()*bases.length)];
+  $('question').value=base;$('question').dispatchEvent(new Event('change'));
+  const parts=currentData[base]||[];
+  if(parts.length>1){const r=parts[Math.floor(Math.random()*parts.length)];$('part').value=r.key;$('part').dispatchEvent(new Event('change'))}
+  $('recognise').scrollIntoView({behavior:'smooth',block:'start'});
+};
+function unitGlossary(){return (CONFIG[$('unit').value]?.glossary)||[]}
+function termsFor(key){return unitGlossary().filter(g=>!g.listOnly&&!(g.hideIn||[]).includes(key))}
+function wordDl(list){
+  const dl=document.createElement('dl');
+  for(const g of list){const dt=document.createElement('dt');dt.textContent=g.term;if(g.type){const t=document.createElement('span');t.className='word-type';t.textContent=' ('+g.type.toLowerCase()+')';dt.appendChild(t)}const dd=document.createElement('dd');dd.textContent=g.meaning;dl.appendChild(dt);dl.appendChild(dd)}
+  return dl;
+}
+function showWord(g){const box=$('wordBox');box.textContent='';const b=document.createElement('strong');b.textContent=g.term+': ';box.appendChild(b);box.appendChild(document.createTextNode(g.meaning));box.className='word-box';speak(g.term+'. '+g.meaning,true)}
+function renderQuestion(text,key){
+  const el=$('questionText');el.textContent='';$('wordBox').className='word-box hidden';
+  const list=termsFor(key);const forms=[];
+  for(const g of list)for(const f of [g.term].concat(g.also||[]))if(/^[A-Za-z ’'-]+$/.test(f))forms.push({f,g});
+  forms.sort((a,b)=>b.f.length-a.f.length);
+  if(!forms.length){el.textContent=text;return}
+  const re=new RegExp('(^|[^A-Za-z])('+forms.map(x=>x.f).join('|')+')(?=[^A-Za-z]|$)','gi');
+  let last=0,m;
+  while((m=re.exec(text))){
+    const start=m.index+m[1].length;el.appendChild(document.createTextNode(text.slice(last,start)));
+    const hit=forms.find(x=>x.f.toLowerCase()===m[2].toLowerCase());
+    const btn=document.createElement('button');btn.type='button';btn.className='term';btn.textContent=m[2];btn.title='What does this mean?';
+    btn.onclick=()=>showWord(hit.g);el.appendChild(btn);last=start+m[2].length;
+  }
+  el.appendChild(document.createTextNode(text.slice(last)));
+}
+$('wordListBtn').onclick=()=>{
+  const box=$('wordList');
+  if(!box.classList.contains('hidden')){box.className='word-box word-list hidden';return}
+  // The full unit list, on every question (teacher's decision, 30 Sep 2026).
+  const list=unitGlossary();box.textContent='';
+  const off=(CONFIG[$('unit').value]?.wordListOff||[]).includes($('question').value);
+  if(off){box.textContent='The word list is switched off for this question, because some words would give away the answer. Try it on another question.'}
+  else if(!list.length){box.textContent='Word help for this unit is coming soon.'}
+  else if(list.some(g=>g.group)){
+    const groups=[];for(const g of list){let x=groups.find(y=>y.name===g.group);if(!x){x={name:g.group||'Other',items:[]};groups.push(x)}x.items.push(g)}
+    for(const x of groups){const d=document.createElement('details');const s=document.createElement('summary');s.textContent=x.name+' ('+x.items.length+')';d.appendChild(s);d.appendChild(wordDl(x.items));box.appendChild(d)}
+  }
+  else box.appendChild(wordDl(list));
+  box.className='word-box word-list';
+};
+$('explainBtn').onclick=()=>{const t=currentRecord?.explain||'';if(!t)return;$('explainText').textContent='💡 '+t;$('explainText').className='word-box';speak(t,true)};
+window.addEventListener('student-signed-out',()=>{if(synth)synth.cancel();stopMic();$('bodeGreeting').className='bode-bubble hidden'});
+if(!window.answerChecker)greet(false);
+
+$('unit').onchange=()=>{
+  hideBelow(1);currentData=null;currentKey=null;currentRecord=null;showProgress();$('version').textContent='Select an assessment';$('wordList').className='word-box word-list hidden';
+  const u=CONFIG[$('unit').value];if(!u)return;
+  const a=$('assessment');
+  a.innerHTML='<option value="">-- Select assessment --</option>'+Object.entries(u.assessments).map(([id,x])=>'<option value="'+id+'">'+x.label+'</option>').join('');
+  $('assessmentWrap').className='';
+};
+$('assessment').onchange=()=>{
+  hideBelow(2);currentData=null;currentKey=null;currentRecord=null;showProgress();const u=CONFIG[$('unit').value];const a=u?.assessments[$('assessment').value];if(!a)return;
+  currentData=a.questions;$('version').textContent=a.version;
+  const q=$('question');
+  q.innerHTML='<option value="">-- Select question --</option>'+Object.keys(currentData).sort((a,b)=>qnum(a)-qnum(b)||a.localeCompare(b)).map(x=>'<option value="'+x+'">'+x+'</option>').join('');
+  $('questionWrap').className='';showProgress();
+};
+$('question').onchange=()=>{
+  hideBelow(3);currentKey=null;currentRecord=null;$('wordList').className='word-box word-list hidden';const base=$('question').value;if(!base)return;
+  const list=currentData?.[base]||[];const p=$('part');
+  p.innerHTML='<option value="">-- Select part --</option>'+list.map(r=>'<option value="'+r.key.replace(/"/g,'&quot;')+'">'+r.label+'</option>').join('');
+  $('partWrap').className='';showProgress();
+  if(list.length===1){p.value=list[0].key;p.dispatchEvent(new Event('change'))}
+};
+$('part').onchange=()=>{
+  clearAttempt();currentKey=$('part').value;const base=$('question').value;
+  const r=(currentData?.[base]||[]).find(x=>x.key===currentKey);currentRecord=r||null;setActivity(r);
+  if(!r){$('recognise').className='recognise hidden';return}
+  $('recTitle').textContent=base+' – '+r.label;
+  renderQuestion(r.questionText||(QTEXTS[$('assessment').value]?.[base]||base+' – '+r.requirement),r.key);
+  $('explainRow').className=r.explain?'row':'row hidden';$('explainText').className='word-box hidden';
+  $('recReq').textContent='This part asks you to: '+r.requirement;
+  $('recQty').textContent=r.quantity?'What you need to include: '+r.quantity:'';
+  $('recognise').className='recognise';$('answerWrap').className='hidden';$('wordingWrap').className='hidden';
+  $('answerFor').textContent=base+' – '+r.label;showStarters();
+  const saved=workOf($('assessment').value,currentKey);attempts[currentKey]=saved.t||0;
+  work.pos={u:$('unit').value,a:$('assessment').value,q:base,k:currentKey};storeWork();
+  if(saved.d||saved.c)openAnswer();   // the student has already worked on this part: show the saved answer
+};
+$('yesBtn').onclick=()=>{
+  openAnswer();$('wordingWrap').className='hidden';$('answer').focus();
+};
+$('noBtn').onclick=()=>{
+  openAnswer();$('wordingWrap').className='';$('wording').focus();
+};
+// Messages for the teacher (5 Oct 2026): a wrong colour, something confusing, a problem or an idea. Nothing is sent
+// until the student presses Send. Saved without a name for the teacher report (90 days). Never goes to the AI.
+// Test mode: the page opened with ?test=1 marks its checks and messages as tests (kept apart in the teacher report).
+const TEST_RUN=/[?&]test=1(?:&|$)/.test(location.search);
+if(TEST_RUN)$('testBanner').className='notice';
+let lastCheckedKey='';
+function feedbackAbout(){
+  const about=$('fbScope').value==='question';
+  $('fbQuestion').textContent=!about?'':(currentKey?'Question: '+currentKey:'Choose your question first. Or choose “The whole program (BodE)”.');
+}
+$('fbScope').onchange=feedbackAbout;$('feedbackPanel').addEventListener('toggle',feedbackAbout);
+$('fbSendBtn').onclick=async()=>{
+  const scope=$('fbScope').value,category=$('fbCategory').value,message=$('fbMessage').value.trim();
+  const say=text=>{$('fbStatus').textContent=text;speak(text)};
+  feedbackAbout();
+  if(scope==='question'&&!currentKey){say('Please choose your question first. Or choose “The whole program (BodE)”.');return}
+  if(!category){say('Please choose what happened.');return}
+  if(message.length<3){say('Please write your message first.');return}
+  $('fbSendBtn').disabled=true;$('fbStatus').textContent='Sending…';
+  try{
+    const res=await fetch(window.answerChecker.url('/api/feedback'),{method:'POST',headers:window.answerChecker.headers(),body:JSON.stringify({
+      scope,category,message,anonymousSession:anonymousSessionId(),
+      ...(scope==='question'?{unit:$('unit').value,assessment:$('assessment').value,key:currentKey,answer:$('answer').value.trim().slice(0,1000),outcome:(lastCheckedKey===currentKey&&last&&last.kind==='result'&&last.status)||''}:{}),
+      ...(TEST_RUN?{testRun:true}:{})
+    })});
+    let d={};try{d=await res.json()}catch{}
+    if(res.status===401||d.kind==='auth'){$('fbStatus').textContent='';window.dispatchEvent(new Event('student-session-required'));return}
+    if(res.ok&&d.saved){$('fbMessage').value='';$('fbCategory').value='';say('Thank you! Your message was sent to your teacher.')}
+    else say(d.message||'Your message could not be sent. Please try again later, or tell your teacher in class.');
+  }catch(e){say('Your message could not be sent. Please check your internet, or tell your teacher in class.')}
+  finally{$('fbSendBtn').disabled=false}
+};
+// The page's own reference is always the newest one (the lesson numbers changed on 31 Oct 2026), so a page upload is
+// enough to correct a reference or a lesson number, without a Netlify deploy.
+function useOwnReference(d){
+  const r=currentRecord;if(!r||!r.nearpodLink||!d.nearpodLink)return;
+  if(d.lessonRef&&r.lessonRef&&d.lessonRef!==r.lessonRef&&d.hint2)d.hint2=d.hint2.split(d.lessonRef).join(r.lessonRef);
+  d.nearpod=r.nearpod;d.nearpodLink=r.nearpodLink;d.lessonRef=r.lessonRef;
+}
+$('checkBtn').onclick=async()=>{
+  const actOn=!!(currentRecord&&currentRecord.activity);const act=actOn?BodeActivity.collect():null;
+  const ans=actOn?act.answerText:$('answer').value.trim();
+  if(actOn&&act.empty){$('feedback').className='feedback orange';$('feedback').textContent='Please fill in your answers first.';speak('Please fill in your answers first.');return}
+  if(!ans){$('feedback').className='feedback orange';$('feedback').textContent='Please enter your own attempted answer first.';speak('Please enter your own attempted answer first.');return}
+  stopMic();keepDraft();
+  if(!actOn&&onlyStarters(ans)){const t='Good start! Now finish the sentence with your own words.';$('feedback').className='feedback nudge';$('feedback').textContent='🙂 '+t;$('actions').className='actions hidden';speak(t);return}
+  const other=actOn||checkHere?null:otherQuestion(ans);checkHere=false;
+  if(other){showOther(other,ans);return}
+  // Not a real attempt (keyboard mash, "idk", the question pasted back, tricks): reply here, send nothing.
+  const localNudge=actOn?null:checkForNudge(ans,{questionText:$('questionText').textContent});
+  if(localNudge){queueReply(localNudge.type);showNudge({kind:'nudge',nudge:localNudge.type,label:'🙂 BodE says…',message:localNudge.message,nearpod:currentRecord?.nearpod||'',nearpodLink:currentRecord?.nearpodLink||'',lessonRef:currentRecord?.lessonRef||'',genially:currentRecord?.genially||'',kahoot:currentRecord?.kahoot||'',lg:currentRecord?.lg||'',assessmentRef:currentRecord?.assessmentRef||''});return}
+  const checkKey=currentKey,checkAid=$('assessment').value;
+  attempts[currentKey]=(attempts[currentKey]||0)+1;
+  $('feedback').className='feedback neutral';$('feedback').textContent='Checking your answer…';$('actions').className='actions hidden';
+  try{
+    const res=await fetch(window.answerChecker.url('/api/check'),{method:'POST',headers:window.answerChecker.headers(),body:JSON.stringify({
+      unit:$('unit').value,assessment:$('assessment').value,key:currentKey,
+      questionDetails:$('wording').value.trim(),answer:ans,...(actOn?{choices:act.choices}:{}),attempt:attempts[currentKey],anonymousSession:anonymousSessionId(),
+      ...(pendingReplies().length?{bodeReplies:pendingReplies()}:{}),
+      ...(TEST_RUN?{testRun:true}:{})
+    })});
+    if(res.ok)clearReplies();
+    const d=await res.json();if(res.status===401||d.kind==='auth'){window.dispatchEvent(new Event('student-session-required'));throw new Error('Student session required')}last=d;hintLevel=0;
+    // The student moved to another question while BodE was checking: keep the result, show nothing here.
+    if(currentKey!==checkKey||$('assessment').value!==checkAid){last=null;if(res.ok&&d.kind==='result'&&d.status)keepResult(checkAid,checkKey,d.status,0);return}
+    useOwnReference(d);
+    lastCheckedKey=currentKey;
+    if(d.kind==='nudge'){attempts[currentKey]=Math.max(0,(attempts[currentKey]||1)-1);showNudge(d);return}
+    if(d.kind==='mismatch'){
+      $('feedback').className='feedback neutral';
+      $('feedback').innerHTML='<strong>'+d.label+'</strong><br><br>'+d.message;
+      $('wordingWrap').className='';$('actions').className='actions hidden';return;
+    }
+    if(!res.ok || d.kind==='error' || !d.status){
+      $('feedback').className='feedback red';
+      $('feedback').innerHTML='<strong>Answer check unavailable</strong><br><br>'+(d.message||'The submitted answer could not be checked. Please try again.');speak(d.message||'The submitted answer could not be checked. Please try again.');
+      $('actions').className='actions hidden';return;
+    }
+    $('feedback').className='feedback '+d.status;
+    const triesNow=attempts[currentKey]||1;
+    if(d.status==='green') attempts[currentKey]=0;
+    keepResult(checkAid,checkKey,d.status,attempts[currentKey]);$('savedNote').className='helper hidden';
+    // Teacher's rule: after three tries, go back through the learning material.
+    d.escalate=d.status!=='green'&&triesNow>=3?'Go back through the learning material for this question to learn more, then try again.':'';
+    let html='<strong>'+d.label+'</strong><br><br>'+d.message;
+    if(d.detail)html+='<br><br>'+d.detail;
+    if(d.teacherNote)html+='<br><br><em>'+d.teacherNote+'</em>';
+    // Spelling help (28 Oct 2026): show the student how BodE read a joined or misspelt word. Nothing is marked down for it.
+    if(Array.isArray(d.readAs)&&d.readAs.length){const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));html+='<br><br><span class="readas">✏️ Spelling tip: BodE read '+d.readAs.map(([from,to])=>'“'+esc(from)+'” as “'+esc(to)+'”').join(', ')+'.</span>';}
+    if(d.escalate)html+='<br><br><strong>Next step:</strong> '+d.escalate;
+    if(d.diagnostic){
+      html+='<div class="diag"><strong>Teacher diagnostic:</strong><br>Engine: '+(d.diagnostic.engine||'')+
+        '<br>AI binding: '+(d.diagnostic.bindingPresent?'present':'missing')+
+        '<br>AI called: '+(d.diagnostic.called?'yes':'no')+
+        '<br>AI parsed: '+(d.diagnostic.parsed?'yes':'no')+
+        '<br>AI classification: '+(d.diagnostic.classification||'none')+
+        '<br>Rule classification: '+(d.diagnostic.ruleClassification||'none')+
+        (d.diagnostic.error?'<br>Error: '+d.diagnostic.error:'')+'</div>';
+    }
+    // Lesson page units (25 Oct 2026): the reference shows after a right answer, or after the second try.
+    if(d.nearpodLink&&d.status!=='green'&&triesNow<2)html+='<br><br><em>Have another go first. The reference button shows after your second try.</em>';
+    $('feedback').innerHTML=html;
+    if(actOn&&d.cells)BodeActivity.showCells(d.cells);
+    speak([d.label,d.message,d.detail,d.teacherNote,d.escalate?'Next step: '+d.escalate:''].filter(Boolean).join('. '));
+    $('actions').className='actions';
+    $('nextBtn').style.display=nextWhere(r=>r!=='green')?'':'none';
+    $('hintBtn').style.display=d.status==='green'?'none':'inline-block';
+    $('refBtn').style.display=(!d.nearpodLink||d.status==='green'||triesNow>=2)&&(d.nearpod||d.genially||d.kahoot||d.lg||d.assessmentRef||(($('question').value==='Q31'||$('question').value==='Q41')&&$('assessment').value==='CHCCCS031040_AT1A'))?'inline-block':'none';
+  }catch(e){
+    if(currentKey!==checkKey)return;
+    $('feedback').className='feedback red';$('feedback').textContent='The checking service could not be reached. Please try again.';
+  }
+};
+$('hintBtn').onclick=()=>{
+  if(!last)return;hintLevel++;
+  const h=hintLevel===1?last.hint1:last.hint2;
+  if(h){$('feedback').innerHTML+='<br><br><strong>Hint:</strong> '+h;speak('Hint: '+h)}
+  if(hintLevel>=2)$('hintBtn').style.display='none';
+};
+$('refBtn').onclick=()=>{
+  if(!last)return;let bits=[];let spoken=[];
+  if(last.nearpodLink){bits.push(BodeRef.html(last));spoken.push(BodeRef.spoken(last))}
+  else if(last.nearpod)bits.push('Nearpod: '+last.nearpod);if(last.genially)bits.push('Genially: '+last.genially);
+  if(last.kahoot)bits.push('Kahoot: '+last.kahoot.replace(/K(d+)S(d+)/g,'$1 Slide $2'));
+  if(last.lg)bits.push('Learner Guide: '+last.lg);
+  if(last.assessmentRef)bits.push('Question material: '+last.assessmentRef);
+  if(!bits.length && ($('question').value==='Q31'||$('question').value==='Q41') && $('assessment').value==='CHCCCS031040_AT1A') bits.push('Refer to the case study in your assessment');
+  if(bits.length){$('feedback').innerHTML+='<br><br><strong>'+(last.nearpodLink?'Reference to learn more:':'Reference:')+'</strong> '+bits.join(' | ');speak('Reference: '+[...spoken,...bits.filter(b=>!b.startsWith('<a '))].join('. '))}
+  $('refBtn').style.display='none';
+};
+</script><script>
+(()=>{
+  const ac=window.answerChecker;
+  const gate=document.getElementById('accessGate'),form=document.getElementById('accessForm'),input=document.getElementById('accessCode'),showCode=document.getElementById('showAccessCode'),error=document.getElementById('accessError'),logout=document.getElementById('studentLogout');
+  const offline='Cannot connect right now. Please check your internet and try again.';
+  const lock=(message='')=>{gate.hidden=false;logout.hidden=true;error.textContent=message;setTimeout(()=>input.focus(),0)};
+  const load=async()=>{if(window.bodeHasContent())return;error.textContent='Loading your questions…';const response=await fetch(ac.url('/api/content'),{headers:ac.headers(),cache:'no-store'});if(!response.ok)throw new Error('content');window.bodeUseContent(await response.json())};
+  const unlock=async(fresh=false)=>{try{await load()}catch{lock(offline);return}gate.hidden=true;logout.hidden=false;error.textContent='';input.value='';showCode.checked=false;input.type='password';window.dispatchEvent(new CustomEvent('student-signed-in',{detail:{fresh}}))};
+  showCode.addEventListener('change',()=>{input.type=showCode.checked?'text':'password'});
+  window.addEventListener('student-session-required',()=>{ac.clear();lock('Your time is up. Please type the access code again.')});
+  form.addEventListener('submit',async event=>{event.preventDefault();error.textContent='Checking…';try{const response=await fetch(ac.url('/api/login'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:input.value})});const result=await response.json();if(!response.ok||!result.token){lock(result.message||'The code could not be checked. Please try again.');return}ac.save(result.token,result.expiresAt);await unlock(true)}catch{lock(offline)}});
+  logout.addEventListener('click',()=>{window.dispatchEvent(new Event('student-signed-out'));window.bodeUseContent({});const headers=ac.headers();ac.clear();try{sessionStorage.removeItem('individual-support-anonymous-session')}catch{}fetch(ac.url('/api/logout'),{method:'POST',headers}).catch(()=>{});lock('You have logged out.')});
+  document.getElementById('answer')?.setAttribute('maxlength','4000');
+  document.getElementById('wording')?.setAttribute('maxlength','2000');
+  if(!ac.token()){lock();return}
+  fetch(ac.url('/api/session'),{headers:ac.headers(),cache:'no-store'}).then(response=>response.json()).then(result=>{if(result.authorized)unlock();else{ac.clear();lock()}}).catch(()=>lock(offline));
+})();
+</script></body></html>
