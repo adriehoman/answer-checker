@@ -29,6 +29,7 @@ button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer
 .notice{margin-top:20px;font-size:15px;color:#546e7a}.footer{text-align:center;margin-top:16px;font-size:13px;color:#90a4ae}
 .progress-box{margin-top:16px;padding:12px 14px;border:1px solid #c7dfe3;border-radius:12px;background:#f6fbfc}.progress-line{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.progress-line .row{margin-top:0}.progress-track{height:10px;border-radius:6px;background:#d7e8ec;margin-top:10px;overflow:hidden}#progressFill{height:100%;width:0;background:#2e7d32;transition:width .3s}
 .starters{margin:8px 0}.starters-title{font-size:15px;font-weight:700;color:#37474f}.starters .row{margin-top:6px;gap:6px}.starter{background:#fff;color:#14213d;border:2px dashed #3949ab;border-radius:10px;padding:7px 11px;font-size:16px;text-align:left}.starter:hover{background:#e8eaf6}.name-note{margin:8px 0;padding:8px 12px;border-radius:10px;background:#fff8e1;border:1px solid #ffb300;font-size:16px}.work.act-wide .starters,.work.act-wide .name-note{display:none!important}
+.steps{margin:16px 0 4px}.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid #c7dfe3;border-radius:14px;background:#f6fbfc;line-height:1.35;transition:background .2s,border-color .2s}.steps li.now{border-color:#0b7285;background:#d9f2f6;box-shadow:0 0 0 2px #0b7285}.step-pic{font-size:30px;line-height:1.1}.steps-row{display:flex;gap:18px;justify-content:center;margin-top:8px}.step-link{background:none;color:#0b5c6b;font-size:16px;font-weight:700;text-decoration:underline;padding:6px 8px}body.high-contrast .steps li{border-color:#000;background:#fff}body.high-contrast .steps li.now{background:#ffeb3b}@media(max-width:700px){.steps ol{grid-template-columns:1fr;gap:8px}.steps li{padding:9px 12px}}
 .diag{margin-top:12px;padding:10px;border:1px dashed #90a4ae;border-radius:8px;background:#fafafa;font-size:14px;color:#455a64}
 .bode-bubble{max-width:600px;margin:8px auto 4px;padding:12px 16px;background:#e3f2f5;border:1px solid #b7dbe2;border-radius:16px;line-height:1.5;text-align:center}
 .voice-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px}
@@ -152,6 +153,7 @@ window.answerChecker=(()=>{
 <div class="header-text"><h1>Individual Support Learning Assistant</h1>
 <div class="subtitle">Study and assessment-support assistant</div>
 <div id="bodeGreeting" class="bode-bubble hidden" role="status" aria-live="polite"></div></div></div>
+<section id="stepsBox" class="steps" aria-label="How to start: 3 steps"><ol><li id="step1"><span class="step-pic" aria-hidden="true">📋</span><span><strong>1. Choose</strong><br>Choose your unit, assessment and question.</span></li><li id="step2"><span class="step-pic" aria-hidden="true">✏️</span><span><strong>2. Write</strong><br>Write your answer in your own words.</span></li><li id="step3"><span class="step-pic" aria-hidden="true">✅</span><span><strong>3. Check</strong><br>Press Check my answer. Look at the colour and read the tips.</span></li></ol><div class="steps-row"><button class="step-link" id="readStepsBtn" type="button">🔊 Read this to me</button><button class="step-link" id="hideStepsBtn" type="button">✖ Hide this</button></div></section>
 <div class="voice-bar"><button class="secondary voice-toggle" id="voiceBtn" type="button" aria-pressed="false">🔈 Voice mode: Off</button><button class="secondary hidden" id="speakAgainBtn" type="button">🔊 Read again</button></div>
 <div id="voiceHelp" class="voice-note hidden" style="text-align:center"></div>
 <div class="tools"><details id="helpGuide" class="voice-guide"><summary>❓ How to use your assistant</summary>
@@ -608,10 +610,26 @@ function setVoice(on,announce){
   applyVoiceUi();
   if(voiceOn&&announce)speak('Hi, I’m BodE! Voice mode is on. I will read my feedback to you.'+(Recognition?' To talk instead of typing, press the microphone button.':''));
 }
+// Three steps for new students (31 Dec 2026, Adrie). The step the student is up to lights up. "Hide this" lasts until the
+// next sign-in, so the next student on a shared computer sees the steps again.
+const STEPS_KEY='bode-steps-hidden';
+function showSteps(hidden){$('stepsBox').className=hidden?'steps hidden':'steps';try{if(hidden)sessionStorage.setItem(STEPS_KEY,'1');else sessionStorage.removeItem(STEPS_KEY)}catch{}}
+function markStep(){
+  const open=!!currentKey&&!$('answerWrap').classList.contains('hidden');
+  const typed=open&&(currentRecord&&currentRecord.activity?!BodeActivity.collect().empty:!!$('answer').value.trim()&&!onlyStarters($('answer').value));
+  const now=!open?1:typed?3:2;
+  for(const n of [1,2,3]){const li=$('step'+n);li.classList.toggle('now',n===now);if(n===now)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')}
+}
+$('hideStepsBtn').onclick=()=>showSteps(true);
+$('readStepsBtn').onclick=()=>speak('How to start. '+Array.from(document.querySelectorAll('#stepsBox li')).map(x=>x.innerText).join('. '),true);
+for(const ev of ['input','change','click','drop'])document.addEventListener(ev,()=>setTimeout(markStep,0));
+window.addEventListener('student-signed-in',e=>{let h=false;try{h=sessionStorage.getItem(STEPS_KEY)==='1'}catch{}showSteps(h&&!(e.detail&&e.detail.fresh));setTimeout(markStep,0)});
+window.addEventListener('student-signed-out',()=>{showSteps(false);setTimeout(markStep,0)});
+markStep();
 function greet(fresh){
   const hour=new Date().getHours();
   const hello=hour<12?'Good morning!':hour<17?'Good afternoon!':'Good evening!';
-  const text=hello+' I’m BodE, your Individual Support Learning Assistant. How can I help you today? Choose your unit below, pick a question, and I will check your answer and give you tips.';
+  const text=hello+' I’m BodE, your Individual Support Learning Assistant. How can I help you today?';
   $('bodeGreeting').textContent='👋 '+text;$('bodeGreeting').className='bode-bubble';
   if(fresh)speak(text);
 }
